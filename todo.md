@@ -52,7 +52,8 @@
 
 ## numeric (in progress)
 - done (new): crt + ext_gcd, sieve (lp, primes, phi, mu, factorize), ntt (self contained, no mod int)
-- xor_basis copied unchanged (128 lines): trim or keep whole?
+- xor_basis: rewritten as a reduced basis (84 lines, same interface minus pcnt); the user's original is in commit 5c78979 if they prefer it
+- ntt: templated on <mod, g>; exact_multiply_chan (two primes, coefficients < ~1.0028e18) added
 - dropped: mod_int, dynamic_mod_int, mod_int_multi, combinatorics, fft (doubles)
 - misc: one line on modular inverse (fermat, ext gcd) and mod exp; factorial / inverse factorial precompute (note ~/Sport/libra combinatorics.cpp sizes its vectors n but writes index n)
 - poly_arbitrary (3-prime ntt): the user doubts it for regionals; decide, revisit for WF

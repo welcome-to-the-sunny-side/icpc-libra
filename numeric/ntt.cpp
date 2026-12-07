@@ -1,3 +1,4 @@
+template<const int mod = 998244353, const int g = 3>
 class ntt_chan
 {
     /*
@@ -8,12 +9,11 @@ class ntt_chan
             * 998244353 : g = 3, max size 2^23
             * other pairs : (1004535809, 3), (469762049, 3), (167772161, 3)
             * multiply(a, b)[k] = sum of a[i] * b[k - i]
+            * usage : ntt_chan<>::multiply(a, b), or ntt_chan<1004535809, 3>::multiply(a, b)
         warning:
             * inputs to multiply must already be reduced into [0, mod)
     */
 public:
-    static const int mod = 998244353, g = 3;
-
     static int power(long long a, long long b)
     {
         long long r = 1;
@@ -97,3 +97,28 @@ public:
         return a;
     }
 };
+
+/*
+    info:
+        * EXACT product (no mod) of non negative polynomials, via two primes + crt
+        * correct iff every true coefficient is < 998244353 * 1004535809 ~ 1.0028e18
+        * for a product under some other mod (say 1e9 + 7) the true coefficients reach
+          n * mod^2 ~ 1e23, so that needs a third prime (469762049) and __int128
+*/
+vector<long long> exact_multiply_chan(const vector<long long> &a, const vector<long long> &b)
+{
+    const long long m1 = 998244353, m2 = 1004535809;
+    vector<int> a1, a2, b1, b2;
+    for(auto x : a)
+        a1.push_back(x % m1), a2.push_back(x % m2);
+    for(auto x : b)
+        b1.push_back(x % m1), b2.push_back(x % m2);
+    auto c1 = ntt_chan<998244353, 3>::multiply(a1, b1);
+    auto c2 = ntt_chan<1004535809, 3>::multiply(a2, b2);
+
+    long long inv = ntt_chan<1004535809, 3>::power(m1, m2 - 2);
+    vector<long long> c(c1.size());
+    for(int i = 0; i < (int)c.size(); i ++)
+        c[i] = c1[i] + m1 * ((c2[i] - c1[i] + m2) % m2 * inv % m2);
+    return c;
+}
