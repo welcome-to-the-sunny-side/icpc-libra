@@ -25,8 +25,8 @@ public:
             }
             
             int mid = (l + r)/2;
-            put(v * 2, l, mid, rec);
-            put(v * 2 + 1, mid + 1, r, rec);
+            rec(v * 2, l, mid, rec);
+            rec(v * 2 + 1, mid + 1, r, rec);
         };
         rec(1, 1, n, rec);
     }

@@ -6,7 +6,8 @@ public:
     vector<int> wg;
     vector<vector<int>> krt;
 
-    krt_chan(int n, vector<array<int, 3>> edge, auto cmp) : n(n), wg(2 * n, -1), krt(2 * n)
+    template<typename C>
+    krt_chan(int n, vector<array<int, 3>> edge, C cmp) : n(n), wg(2 * n, -1), krt(2 * n)
     {
         int id = n;
         vector<int> par(2 * n);

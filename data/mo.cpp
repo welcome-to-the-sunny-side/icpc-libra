@@ -60,7 +60,8 @@ public:
             sort(qr.begin(), qr.end(), lmb2);
     };
 
-    void process(auto add, auto rem, auto query)
+    template<typename A, typename R, typename Q>
+    void process(A add, R rem, Q query)
     {
         int l = 0, r = -1;
         for(auto [nl, nr, qi] : qr)
