@@ -42,5 +42,7 @@
 - copied unchanged from ~/Sport/libra, style/comment pass still owed: fenwick_tree, krt, offline_deletion, hash_map, segtree (monoid, monoid_tag)
 - done: ordered multiset erase note; lazy segtree max_right (only max_right for now, no min_left); disjoint sparse only, query now inclusive [l, r], bit_width -> __builtin_clz
 - block decomposition: cut (helpers only; process() was C++20)
-- treap and LCT: on hold; build new general templates together after the rest of this section
+- on hold, to build/decide together after the rest of this section: treap (general; should also cover what dynamic_array.cpp did), LCT, persistent segtrees (simple 145 lines, lazy 191 in ~/Sport/libra), Li Chao tree (never used by the user; CHT used in its place)
+- added, copied unchanged, style/comment pass owed: dsu, mo
+- cut: cartesian tree, monoid stack/queue/deque, recursive simple segtree, fast segtrees, bitset, dynamic_array
 - testing: stress max_right and disjoint sparse properly (one small check each so far)
