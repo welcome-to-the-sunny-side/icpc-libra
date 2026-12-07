@@ -39,8 +39,9 @@
 - ~/Sport/libra: centroid fix applied (uncommitted); regenerate the vscode snippets, they still have the old code
 
 ## data structures (in progress)
-- copied unchanged from ~/Sport/libra, style/comment pass still owed: fenwick_tree, krt, offline_deletion, ordered_set, hash_map
-- lazy segtree: add max_right (and min_left?) descent; convention to be agreed
-- sparse vs disjoint sparse: decide; if disjoint only, replace bit_width (C++20) with __builtin_clz and time it against sparse_table
+- copied unchanged from ~/Sport/libra, style/comment pass still owed: fenwick_tree, krt, offline_deletion, hash_map, segtree (monoid, monoid_tag)
+- done: ordered multiset erase note; lazy segtree max_right (only max_right for now, no min_left); disjoint sparse only, query now inclusive [l, r], bit_width -> __builtin_clz
+- C++17 is the assumed standard: block_decomposition's process() takes `auto` parameters (C++20), fix if kept
 - block decomposition: keep or cut, not decided
 - treap and LCT: on hold; build new general templates together after the rest of this section
+- testing: stress max_right and disjoint sparse properly (one small check each so far)

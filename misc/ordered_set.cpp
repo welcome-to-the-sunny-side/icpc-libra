@@ -14,3 +14,7 @@ using ordered_set = ordered_map<K, __gnu_pbds::null_type, Comp>;
 // Supports
 //  auto iterator = ordered_set().find_by_order(idx); // (0-indexed)
 //  int num_strictly_smaller = ordered_set().order_of_key(key);
+// Multiset: ordered_set<int, less_equal<int>> s;
+//  order_of_key(x) is still the number of elements < x
+//  s.erase(x) and s.find(x) do NOT work, erase one copy of x (must be present) with:
+//  s.erase(s.find_by_order(s.order_of_key(x)));
