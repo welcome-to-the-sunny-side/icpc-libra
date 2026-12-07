@@ -22,7 +22,9 @@
 - aho-corasick / trie: left out for Chennai. The user's hand-rolled dp state (bad string id, matched length) with a table [id][len][c] IS the aho-corasick automaton; a template would merge shared prefixes, build the table by bfs over failure links, and propagate 'bad' along failure links (a pattern that is a suffix of the state). Reconsider for WF.
 - linear (schieber-vishkin) lca: left out; lca comes from hld_chan, write the sparse table one if O(1) is needed
 
-## testing pass (only after content and style are final)
+## testing pass
+- binary_trie: proper stress (only a small multiset comparison done so far), B = 64 edge cases
+ (only after content and style are final)
 - stress test every file against a brute force
 - time: hld lca vs sparse table lca; dinic matching vs the old bipartite_chan; this sa-is vs the 263-line one in ~/Sport/libra
 - whld_chan against the real segment tree
