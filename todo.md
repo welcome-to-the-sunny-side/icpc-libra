@@ -11,7 +11,7 @@
 - items from the sheet that the user has in mind
 
 ## sections still to do
-- strings: suffix tree (keep / cut?), aho-corasick, trie
+- strings: aho-corasick, trie (add?)
 - data structures
 - numeric / number theory
 - dp (cht, li chao?)
@@ -33,4 +33,5 @@
 - which C++ standard do the Chennai machines compile with?
 - pdf build: <= 25 single-sided A4 pages, margins >= 2.54 cm, page number top right, university + team name top left
 - merge rebuild into main
+- ~/Sport/libra/string/suffix_tree.cpp still has the wrong property 3 in its comment (ids are NOT bottom-up; fixed here)
 - ~/Sport/libra: centroid fix applied (uncommitted); regenerate the vscode snippets, they still have the old code
