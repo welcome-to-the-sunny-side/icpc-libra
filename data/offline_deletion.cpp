@@ -1,6 +1,16 @@
 template<typename T, typename Q, typename D>
 class offline_deletion_chan
 {
+    /*
+        tc: O(q log(q)) insert/rollback calls on ds
+        info:
+            * outline only: segment tree over time, adapt to the problem
+            * time points are 1 INDEXED: [1, n]
+            * T = element type, Q = answer type, D = ds with insert(T), query(), rollback()
+            * rollback() must undo the most recent insert()
+            * put(L, R, x) : x is alive during times [L, R]
+            * after compute(), ans[t] = ds.query() with exactly the elements alive at time t
+    */
 public:
     int n;
     vector<Q> ans;

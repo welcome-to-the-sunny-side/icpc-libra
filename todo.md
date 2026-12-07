@@ -47,5 +47,4 @@
 - cut: cartesian tree, monoid stack/queue/deque, recursive simple segtree, fast segtrees, bitset, dynamic_array
 - testing: stress max_right and disjoint sparse properly (one small check each so far)
 - fixed here, NOT in ~/Sport/libra: offline_deletion put() recursed into put instead of rec (did not compile once used); mo process() and krt constructor took `auto` parameters (C++20), now templates
-- offline deletion needs a ds with insert/query/rollback: rollback dsu not in the notebook yet (dsu comment only describes it)
-- offline_deletion is 1-indexed over time [1, n], everything else is 0-indexed: decide
+- offline deletion: outline only by the user's decision (stays 1-indexed, comment added); no rollback dsu
