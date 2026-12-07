@@ -37,3 +37,10 @@
 - merge rebuild into main
 - ~/Sport/libra/string/suffix_tree.cpp still has the wrong property 3 in its comment (ids are NOT bottom-up; fixed here)
 - ~/Sport/libra: centroid fix applied (uncommitted); regenerate the vscode snippets, they still have the old code
+
+## data structures (in progress)
+- copied unchanged from ~/Sport/libra, style/comment pass still owed: fenwick_tree, krt, offline_deletion, ordered_set, hash_map
+- lazy segtree: add max_right (and min_left?) descent; convention to be agreed
+- sparse vs disjoint sparse: decide; if disjoint only, replace bit_width (C++20) with __builtin_clz and time it against sparse_table
+- block decomposition: keep or cut, not decided
+- treap and LCT: on hold; build new general templates together after the rest of this section
