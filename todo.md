@@ -11,7 +11,6 @@
 - items from the sheet that the user has in mind
 
 ## sections still to do
-- strings: aho-corasick, trie (add?)
 - data structures
 - numeric / number theory
 - dp (cht, li chao?)
@@ -20,6 +19,7 @@
 ## decisions to revisit
 - hungarian: left out for now (mcmf covers assignment up to n ~ a few hundred)
 - dominator tree: left out for Chennai, add back for WF
+- aho-corasick / trie: left out for Chennai. The user's hand-rolled dp state (bad string id, matched length) with a table [id][len][c] IS the aho-corasick automaton; a template would merge shared prefixes, build the table by bfs over failure links, and propagate 'bad' along failure links (a pattern that is a suffix of the state). Reconsider for WF.
 - linear (schieber-vishkin) lca: left out; lca comes from hld_chan, write the sparse table one if O(1) is needed
 
 ## testing pass (only after content and style are final)
