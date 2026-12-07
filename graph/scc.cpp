@@ -3,20 +3,17 @@ class condenser_chan
     /*
     tc: O(n + m)
     ml: O(n + m)
-
     info:
         0-indexed    
-        SCC u occurs before SCC v (u < v) in some topological ordering of SCCs 
-
+        SCC u occurs before SCC v (u < v) in some topsort of SCCs 
     warning: 
         there may be multiple edges between different SCCs
-
     var:
-        [n -> number of nodes]
-        [c -> number of SCCs]
-        [comp[u] -> component number of node u]
-        [scc[u] -> outedge list for scc u]
-        [grp[u] -> node list for scc u]
+        n -> number of nodes
+        c -> number of SCCs
+        comp[u] -> component number of node u
+        scc[u] -> outedge list for scc u
+        grp[u] -> node list for scc u
     */
 public:
     int n, c;
