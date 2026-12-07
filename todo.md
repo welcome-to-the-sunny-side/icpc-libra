@@ -49,3 +49,13 @@
 - fixed here, NOT in ~/Sport/libra: offline_deletion put() recursed into put instead of rec (did not compile once used); mo process() and krt constructor took `auto` parameters (C++20), now templates
 - offline deletion: outline only by the user's decision (stays 1-indexed, comment added); no rollback dsu
 - data structures section closed for now (user, 12-08): treap, LCT, persistent segtrees (and Li Chao) to be handled later
+
+## numeric (in progress)
+- done (new): crt + ext_gcd, sieve (lp, primes, phi, mu, factorize), ntt (self contained, no mod int)
+- xor_basis copied unchanged (128 lines): trim or keep whole?
+- dropped: mod_int, dynamic_mod_int, mod_int_multi, combinatorics, fft (doubles)
+- misc: one line on modular inverse (fermat, ext gcd) and mod exp; factorial / inverse factorial precompute (note ~/Sport/libra combinatorics.cpp sizes its vectors n but writes index n)
+- poly_arbitrary (3-prime ntt): the user doubts it for regionals; decide, revisit for WF
+- gaussian elimination, linear diophantine: the user is looking into them
+- to raise: miller-rabin + pollard rho, floor sum, discrete log
+- testing: stress crt (big moduli, overflow limits), sieve, ntt at full size and time it
