@@ -107,8 +107,9 @@ public:
         });
         return res;
     }
-    // first r >= lb such that pred(query(lb, r)) is false, n if there is none
-    // pred(info()) must be true, O(log(n))
+
+    // returns first r >= lb such that pred(query(lb, r)) is false, n if there is none
+    // pred(info()) must be true!!!
     template<typename P>
     int max_right(int lb, P pred)
     {
