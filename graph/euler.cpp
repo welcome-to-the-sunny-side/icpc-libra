@@ -8,7 +8,7 @@
             * edge[k] of the result joins node[k] and node[k + 1]
             * it is a cycle <=> first node == last node
         returns empty lists if no path exists (or m = 0)
-    conditions (all edges must lie in one connected component):
+    n&s conditions (given all edges must lie in one connected component):
         undirected:
             * cycle: all degrees even
             * path: exactly 2 odd degree nodes (the endpoints)
