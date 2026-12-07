@@ -1,0 +1,36 @@
+# todo (rebuild branch)
+
+## misc section (written last)
+- hashing: val * P^(id) for sequences; cnt * P^(val) for multisets; sets: that, or XOR of random u64s.
+  mod 2^61 - 1 with a random base, NEVER natural overflow mod 2^64 (known anti-hash input)
+- flows with lower bounds (construction is in the algo repo, notebook.md)
+- min vertex cover / max independent set from a matching (now only a comment in bipartite.cpp, which refers to the local dinic object `f`)
+- old Extra items to re-decide: bitset API, submask loops, SOS, int128 IO, bellman-ford, floyd, ternary search, primes, sqrt-groups bitset knapsack, monge note
+- dropped from old Extra because they are code now: 2-sat prose, euler path prose
+- everything queued in the algo repo's notebook.md (identities, powl / input timings, a + b + c <= N, monge, debug build line, ...)
+- items from the sheet that the user has in mind
+
+## sections still to do
+- strings: suffix tree (keep / cut?), aho-corasick, trie
+- data structures
+- numeric / number theory
+- dp (cht, li chao?)
+- template, stress-test script
+
+## decisions to revisit
+- hungarian: left out for now (mcmf covers assignment up to n ~ a few hundred)
+- dominator tree: left out for Chennai, add back for WF
+- linear (schieber-vishkin) lca: left out; lca comes from hld_chan, write the sparse table one if O(1) is needed
+
+## testing pass (only after content and style are final)
+- stress test every file against a brute force
+- time: hld lca vs sparse table lca; dinic matching vs the old bipartite_chan; this sa-is vs the 263-line one in ~/Sport/libra
+- whld_chan against the real segment tree
+- build with -D_GLIBCXX_DEBUG -fsanitize=address,undefined
+
+## logistics
+- ask the organisers whether a monospace font is allowed for code (rule says Times New Roman 12)
+- which C++ standard do the Chennai machines compile with?
+- pdf build: <= 25 single-sided A4 pages, margins >= 2.54 cm, page number top right, university + team name top left
+- merge rebuild into main
+- ~/Sport/libra: centroid fix applied (uncommitted); regenerate the vscode snippets, they still have the old code
