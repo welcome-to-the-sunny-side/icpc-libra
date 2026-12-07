@@ -48,3 +48,4 @@
 - testing: stress max_right and disjoint sparse properly (one small check each so far)
 - fixed here, NOT in ~/Sport/libra: offline_deletion put() recursed into put instead of rec (did not compile once used); mo process() and krt constructor took `auto` parameters (C++20), now templates
 - offline deletion: outline only by the user's decision (stays 1-indexed, comment added); no rollback dsu
+- data structures section closed for now (user, 12-08): treap, LCT, persistent segtrees (and Li Chao) to be handled later
