@@ -1,5 +1,5 @@
 template <typename I, typename T, template<typename, typename> typename S, const bool on_edge>
-class heavy_light_chan : public hld_chan
+class whld_chan : public hld_chan
 {
     /*
         info:
@@ -16,7 +16,7 @@ class heavy_light_chan : public hld_chan
 public:
     S<I, T> tree;
 
-    heavy_light_chan(int n, int r, vector<vector<int>> adj) :
+    whld_chan(int n, int r, vector<vector<int>> adj) :
         hld_chan(n, r, adj), tree(n + 1) {};
 
     template <typename O>
