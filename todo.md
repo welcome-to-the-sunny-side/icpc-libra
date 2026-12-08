@@ -71,3 +71,9 @@
 ## style rules (the user's)
 - never `long long`: use int64_t / uint64_t (int64_t(1) * x, not 1LL * x)
 - cut 12-08: offline deletion, krt
+
+## essentials list (the user, 12-08)
+- misc (most important), stress script (done: misc/checker.sh), cht (done: dp/cht.cpp, 64 lines, exact, replaces the 129-line double-based one)
+- treap and/or lct: undecided which
+- persistent segtree: prose note in misc only, no template
+- number theory: which parts matter most, undecided (candidates: gaussian elimination, miller-rabin + pollard rho, floor sum; prose only for discrete log, linear diophantine)
