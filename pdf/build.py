@@ -97,6 +97,4 @@ for _ in range(2):   # twice, for "Page x of N"
 pages = subprocess.run(["pdfinfo", str(out / f"{name}.pdf")], capture_output=True, text=True).stdout
 pages = [l for l in pages.splitlines() if l.startswith("Pages")][0].split()[1]
 print(f"{name}.pdf: {len(files)} files, {total} source lines, {pages} pages")
-if compact and name == "notebook_compact":   # the printable copy, kept at the repo root
-    (root / "notebook.pdf").write_bytes((out / f"{name}.pdf").read_bytes())
 

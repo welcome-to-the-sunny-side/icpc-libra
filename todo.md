@@ -1,14 +1,14 @@
 # todo (team "teamu", branch `teamu`)
 
-The old library is on branch `whitepilled-again`. `notebook.pdf` at the root is the printable notebook (25 pages).
+The old library is on branch `whitepilled-again`. The printable notebook (25 pages) is built into `pdf/out/`, which is gitignored: the pdf is never committed.
 
 ## left to do
-- print `notebook.pdf` in Chennai before the contest on 12-11 (bring the printout, no printing on site)
-- any wording changes to `misc/zmisc.tex` after the user's review, then rebuild so `notebook.pdf` is current
+- print `pdf/out/notebook_compact.pdf` in Chennai before the contest on 12-11 (bring the printout, no printing on site)
+- any wording changes to `misc/zmisc.tex` after the user's review, then rebuild
 - ask the organisers whether the Times-only font rule is checked (the code is set in Times too, so we comply either way)
 
 ## build
-- `python3 pdf/build.py --compact` writes `pdf/out/notebook_compact.pdf` and copies it to `notebook.pdf` at the root
+- `python3 pdf/build.py --compact` writes `pdf/out/notebook_compact.pdf`
 - needs: xelatex, the TeX Gyre TermesX fonts (newtx) and TeX Gyre Termes Math, fvextra, unicode-math, python3 pygments, clang-format
 - only the compact build (clang-format at build time: 2-space indent, attached braces) fits; the plain build is about 28 pages
 - format rules (Chennai 2026): at most 25 single-sided A4 pages, margins >= 2.54 cm, Times New Roman 12, page number top right, university + team name top left
