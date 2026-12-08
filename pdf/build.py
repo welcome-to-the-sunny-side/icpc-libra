@@ -28,7 +28,8 @@ out.mkdir(exist_ok=True)
 compact = "--compact" in sys.argv
 name = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else ("notebook_compact" if compact else "notebook")
 
-files = sorted(p for p in root.rglob("*") if p.suffix in (".cpp", ".sh") and "pdf" not in p.relative_to(root).parts)
+files = sorted((p for p in root.rglob("*") if p.suffix in (".cpp", ".sh") and "pdf" not in p.relative_to(root).parts),
+               key=lambda p: TITLES.get(p.stem, p.stem.replace("_", " ")))
 
 def dedent_comments(src):
     # inside /* */ blocks, one space per indent level: comment lines then wrap far less
