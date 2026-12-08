@@ -81,7 +81,10 @@ for p in files:
     tex.append(r"\sect{" + title + "}\n" + highlight(src, lexer, fmt))
 misc = root / "misc" / "zmisc.tex"
 if misc.exists():   # typeset prose, always the last section
-    tex.append(r"\sect{zmisc}" + "\n" + r"{\sloppy\setlength{\parskip}{1.5pt}\setlength{\emergencystretch}{2em}\newcommand{\m}[1]{\par\textbf{#1.}\ }\renewcommand{\c}[1]{\texttt{#1}}"
+    tex.append(r"\sect{zmisc}" + "\n" + r"{\raggedright\setlength{\parskip}{0pt}"
+               r"\newcommand{\f}{\par\hangindent=1.6em\hangafter=1\hspace*{0.6em}\textbullet\ }"
+               r"\newcommand{\m}[1]{\par\vspace{4pt}\hangindent=1.6em\hangafter=1\textbf{#1}\ \ }"
+               r"\renewcommand{\c}[1]{\texttt{#1}}"
                + "\n" + misc.read_text() + r"\par}")
 tex.append(r"\end{document}")
 (out / f"{name}.tex").write_text("\n".join(tex))
