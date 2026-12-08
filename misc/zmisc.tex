@@ -28,7 +28,7 @@
 \f $s \to$ row (cap 1, cost 0), \ row $\to$ column (1, $a[i][j]$), \ column $\to t$ (1, 0), \ mcmf
 \f maximise: negate and pass \c{neg = true}
 \f \quad or use cost $C - a[i][j]$ with $C \ge \max a$: answer $= nC\ -$ result
-\f fine up to $n \approx 300$--$500$
+\f fine up to $n \approx 500$ with \c{mcmf\_chan} ($n = 500$: 0.45 s, $n = 1000$: 11 s)
 
 \m{Closure} max weight set of nodes where picking $u$ forces picking $v$
 \f $w_u > 0$: $s \to u$ cap $w_u$, \ $w_u < 0$: $u \to t$ cap $-w_u$, \ $u \to v$ cap $\infty$
