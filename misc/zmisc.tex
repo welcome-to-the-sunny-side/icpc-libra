@@ -55,7 +55,7 @@
 \f any $m$ with $\gcd(a, m) = 1$: $x$ from \c{ext\_gcd\_chan(a, m)}
 \f all inverses: $inv[1] = 1$, \ $inv[i] = -\lfloor p / i \rfloor \cdot inv[p \bmod i]$
 \f factorials: $ifac[n] = fac[n]^{-1}$, then $ifac[i - 1] = ifac[i] \cdot i$ \ (arrays of size $n + 1$)
-\f huge exponent, any $m$: \ $a^b \equiv a^{(b \bmod \varphi(m)) + \varphi(m)}$ when $b \ge \varphi(m)$
+\f huge exponent $b$, any $m$, with $\varphi$ = Euler's totient: if $b \ge \varphi(m)$ then $a^b \equiv a^{(b \bmod \varphi(m)) + \varphi(m)} \pmod m$, otherwise use $b$ as is
 \f product of all but one element: prefix and suffix products, NOT division (zeros)
 
 \m{$ax + by = c$} solvable $\iff g = \gcd(a, b)$ divides $c$
