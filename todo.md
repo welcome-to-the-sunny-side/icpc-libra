@@ -1,10 +1,10 @@
 # todo (team "teamu", branch `teamu`)
 
-The old library is on branch `whitepilled-again`. The printable notebook (25 pages) is built into `pdf/out/`, which is gitignored: the pdf is never committed.
+The old library is on branch `whitepilled-again`. `notebook.pdf` at the root is the canonical printable notebook (25 pages). The build never touches it: it writes to `pdf/out/` (gitignored). Copy a build over `notebook.pdf` and commit only when a version is final, so the history does not fill up with pdfs.
 
 ## left to do
-- print `pdf/out/notebook_compact.pdf` in Chennai before the contest on 12-11 (bring the printout, no printing on site)
-- any wording changes to `misc/zmisc.tex` after the user's review, then rebuild
+- print `notebook.pdf` in Chennai before the contest on 12-11 (bring the printout, no printing on site)
+- any wording changes to `misc/zmisc.tex` after the user's review, then rebuild and, once final, `cp pdf/out/notebook_compact.pdf notebook.pdf` and commit
 - ask the organisers whether the Times-only font rule is checked (the code is set in Times too, so we comply either way)
 
 ## build
