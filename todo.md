@@ -81,3 +81,4 @@
 - treap: ragg cut (the user, 12-08); reverse needs a commutative unite, noted in its header
 - lct: only if pages remain after misc, else WF notebook
 - testing: treap at scale + timing, factorize on many random 62-bit numbers, gauss with large prime mod
+- header comments are for blackbox use: no inline step comments in code, no linear algebra jargon (the user, 12-08)
