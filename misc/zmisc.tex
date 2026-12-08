@@ -116,13 +116,6 @@
 \f \quad also needs $c(b, c) \le c(a, d)$
 \f \quad $opt[i][j - 1] \le opt[i][j] \le opt[i + 1][j]$, \ loop by increasing length, \ $O(n^2)$
 
-\m{Aliens} $f(k) =$ best cost using exactly $k$ things, convex in $k$ (min version)
-\f for a penalty $\lambda$: minimise cost $+\ \lambda \cdot$ count with no limit, keep (value, count)
-\f break ties towards the smaller count, \ count is non increasing in $\lambda$
-\f binary search the smallest $\lambda$ with count $\le k$
-\f answer $= value(\lambda) - \lambda k$ \ (use $k$, NOT the count found)
-\f integer costs: integer $\lambda$ is enough
-
 \m{Subsets} submasks of $m$ (0 is not visited), $O(3^n)$ over all $m$:
 \begin{Verbatim}[fontsize=\fontsize{12pt}{12.6pt}\selectfont]
 for(int s = m; s; s = (s - 1) & m)
@@ -143,10 +136,6 @@ for(int i = 0; i < n; i ++)
 \f a point update copies the path: $\lceil \log_2 n \rceil + 1$ new nodes, returns the new root
 \f k-th smallest in $[l, r]$: version $i$ = the first $i$ elements counted by value
 \f \quad walk \c{root[r + 1]} and \c{root[l]} together, using the difference of counts
-
-\m{Insert only into a static structure}
-\f one structure per set bit of the element count, merge equal sizes (as in binary addition)
-\f a query combines $O(\log n)$ answers, \ total build cost gets one extra $\log$
 
 \m{Bellman--Ford} shortest paths from $s$ with negative weights, $O(nm)$
 \begin{Verbatim}[fontsize=\fontsize{12pt}{12.6pt}\selectfont]
