@@ -87,7 +87,7 @@
 - cut 12-08: dsu (its dependants offline deletion and krt were already cut); compact build 22 pages
 
 ## state at the end of 12-08 (read this first in a new session)
-- branch `rebuild` holds everything, NOT merged into main yet. Compact build = 25 pages (22 code + 3 misc), last page has room.
+- branch `teamu` (was `rebuild`) is now the default branch; the old library is on `whitepilled-again` (was `main`). Compact build = 25 pages (22 code + 3 misc), last page has room.
 - stress pass done (six groups, every template against a brute force); five bugs fixed (euler directed, crt overflow, ntt size 1, trie count_less k >= 2^B, floor_sum overflow), comments corrected.
 - misc lives in `misc/zmisc.tex` (typeset prose, NOT a code file): `\m{label}` item, `\f` fact on its own line, `\g` sub fact, `\c{}` inline code. Included last by pdf/build.py.
 - misc rules from the user: one fact per line; say what things mean (which end is the msb, define phi and mu, define M before using |M|); no semicolons in prose; steps in terms of the notebook's own templates (dinic_chan calls), not abstract constructions; no template internals without context; propose wording before editing reviewed items.
@@ -95,4 +95,4 @@
 - not in misc, undecided: sum d3 = n H^2 (needs a precise statement), hungarian notes, the unconfirmed 'Proposed by Claude' items in the algo repo's notebook.md (fast reader among them), second tier counting items (alternating sums, bounded stars and bars, legendre, matrix tree, LGV, coupon collector, chicken mcnugget).
 - to build anywhere: needs xelatex, the TeX Gyre TermesX fonts (newtx) and TeX Gyre Termes Math, fvextra, unicode-math, python3 pygments, clang-format. `python3 pdf/build.py --compact` -> pdf/out/notebook_compact.pdf. Only the compact build fits in 25 pages.
 - sections print in alphabetical order of title; header reads "IIIT Bangalore -- teamu".
-- left to do: print (organisers: bring the printout, no printing on site), merge rebuild into main.
+- left to do: print in Chennai before the contest on 12-11 (organisers: bring the printout, no printing on site).
