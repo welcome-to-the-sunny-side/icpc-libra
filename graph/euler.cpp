@@ -38,7 +38,7 @@ array<vector<int>, 2> euler_chan(int n, const vector<array<int, 2>> &edge, bool 
         if(st == -1 and !adj[u].empty())
             st = u;
         if(directed ? deg[u] != 0 : deg[u] % 2)
-            ++ bad;
+            bad += (directed and abs(deg[u]) > 1 ? 3 : 1);
     }
     for(int u = 0; u < n; u ++)
         if(directed ? deg[u] == 1 : deg[u] % 2)

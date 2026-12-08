@@ -43,6 +43,8 @@ public:
     // number of stored y with (x ^ y) < k
     int count_less(uint64_t x, uint64_t k)
     {
+        if(B < 64 and (k >> B))
+            return cnt[1];
         int v = 1, r = 0;
         for(int i = B - 1; i >= 0; i --)
         {

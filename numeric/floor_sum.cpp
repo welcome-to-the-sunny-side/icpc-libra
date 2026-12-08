@@ -7,7 +7,7 @@ int64_t floor_sum_chan(int64_t n, int64_t m, int64_t a, int64_t b)
     while(true)
     {
         if(a >= m)
-            ans += (n - 1) * n / 2 * (a / m), a %= m;
+            ans += (n % 2 ? (n - 1) / 2 * n : n / 2 * (n - 1)) * (a / m), a %= m;
         if(b >= m)
             ans += n * (b / m), b %= m;
         int64_t y = a * n + b;

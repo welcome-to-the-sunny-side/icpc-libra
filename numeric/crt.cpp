@@ -25,11 +25,11 @@ array<int64_t, 2> crt_chan(const vector<int64_t> &a, const vector<int64_t> &m)
     for(int i = 0; i < (int)a.size(); i ++)
     {
         auto [g, p, q] = ext_gcd_chan(l, m[i]);
-        int64_t d = ((a[i] - x) % m[i] + m[i]) % m[i];
+        int64_t d = (((__int128)a[i] - x) % m[i] + m[i]) % m[i];
         if(d % g != 0)
             return {-1, -1};
         int64_t md = m[i] / g;
-        int64_t k = (__int128)(d / g) * ((p % md + md) % md) % md;
+        int64_t k = (__int128)(d / g) * (((__int128)p % md + md) % md) % md;
         x += k * l;
         l *= md;
     }

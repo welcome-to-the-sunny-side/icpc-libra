@@ -83,7 +83,7 @@ public:
             return {};
 
         int need = a.size() + b.size() - 1;
-        int n = 1;
+        int n = 2;
         while(n < need)
             n <<= 1;
 
