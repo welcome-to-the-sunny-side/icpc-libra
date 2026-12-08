@@ -1,5 +1,5 @@
 % misc section: typeset prose, included by pdf/build.py after the last code section
-% \m{label} starts an item, \f starts a new fact (own line) inside it, \c{code} is inline code
+% \m{label} starts an item, \f starts a new fact (own line) inside it, \g a sub fact under the previous \f, \c{code} is inline code
 
 \m{Flows with demands} edge $u \to v$ must have flow in $[d, c]$
 \f \c{dinic\_chan g(n + 2)}, new source $s' = n$, new sink $t' = n + 1$
@@ -8,8 +8,8 @@
 \f a valid flow exists $\iff$ \c{g.max\_flow(s', t')} $= \sum d$
 \f flow on an original edge $= d\ +$ flow on its \c{add(u, v, c - d)} edge
 \f max or min valid flow: \c{f0 = g.e[tsid \^{} 1].c}, then \c{g.e[tsid].c = g.e[tsid \^{} 1].c = 0}
-\f \quad max $=$ \c{f0 + g.max\_flow(s, t)}
-\f \quad min $=$ \c{f0 - g.max\_flow(t, s)}
+\g max $=$ \c{f0 + g.max\_flow(s, t)}
+\g min $=$ \c{f0 - g.max\_flow(t, s)}
 \f handle mcmf similarly
 
 \m{Bipartite} let $M$ = a max matching, $n$ = number of nodes (both sides)
@@ -27,7 +27,7 @@
 \m{Assignment} $n$ rows, $m$ columns, cost $a[i][j]$, one cell per row, distinct columns
 \f $s \to$ row (cap 1, cost 0), \ row $\to$ column (1, $a[i][j]$), \ column $\to t$ (1, 0), \ mcmf
 \f maximise: negate and pass \c{neg = true}
-\f \quad or use cost $C - a[i][j]$ with $C \ge \max a$: answer $= nC\ -$ result
+\g or use cost $C - a[i][j]$ with $C \ge \max a$: answer $= nC\ -$ result
 \f fine up to $n \approx 500$ with \c{mcmf\_chan} ($n = 500$: 0.45 s, $n = 1000$: 11 s)
 
 \m{Max weight closure (project selection)} nodes have weights $w$ (can be negative), some pairs say ``taking $u$ requires taking $v$'', find the max total weight of a valid set
@@ -93,10 +93,10 @@
 \f binomial inversion: $g(n) = \sum_k \binom{n}{k} f(k)$ for all $n$ $\iff$ $f(n) = \sum_k (-1)^{n - k} \binom{n}{k}\, g(k)$ for all $n$
 \f reflection: paths from $(0, 0)$ to $(n, m)$, $n \ge m$, steps $(+1, 0)$ and $(0, +1)$, never having $y > x$: $\binom{n + m}{n} - \binom{n + m}{n + 1}$ \ ($n = m$ gives Catalan)
 \f Burnside: number of objects up to a group of symmetries $=$ average over the symmetries of (number of objects it leaves unchanged)
-\f \quad necklaces of length $n$, $k$ colours, up to rotation: $\frac{1}{n} \sum_{i = 0}^{n - 1} k^{\gcd(i, n)}$
+\g necklaces of length $n$, $k$ colours, up to rotation: $\frac{1}{n} \sum_{i = 0}^{n - 1} k^{\gcd(i, n)}$
 \f Lucas, $p$ prime: $\binom{n}{k} \equiv \prod_i \binom{n_i}{k_i} \pmod p$, where $n_i, k_i$ are the base $p$ digits of $n, k$
 \f $S(n, k)$ = ways to split $n$ labelled things into $k$ non empty unlabelled groups: $S(n, k) = k\, S(n - 1, k) + S(n - 1, k - 1)$, $S(0, 0) = 1$
-\f \quad into $k$ non empty LABELLED groups (surjections): $k!\, S(n, k) = \sum_i (-1)^i \binom{k}{i} (k - i)^n$
+\g into $k$ non empty LABELLED groups (surjections): $k!\, S(n, k) = \sum_i (-1)^i \binom{k}{i} (k - i)^n$
 \f derangements (permutations with no $p_i = i$): $D(n) = (n - 1)(D(n - 1) + D(n - 2))$, $D(0) = 1$, $D(1) = 0$, \ $1, 0, 1, 2, 9, 44, 265$
 
 \m{Trees}
@@ -111,10 +111,10 @@
 \f invalid pairs must be $\infty$ in a way that keeps the inequality
 \f max version: flip the inequality (and use $-\infty$)
 \f \textbf{d\&c:} \ $dp_i[j] = \min_{k < j} dp_{i - 1}[k] + c(k, j)$ has $opt[j] \le opt[j + 1]$
-\f \quad solve(l, r, optl, optr): brute force the middle over $[optl, optr]$, \ $O(n \log n)$ per layer
+\g solve(l, r, optl, optr): brute force the middle over $[optl, optr]$, \ $O(n \log n)$ per layer
 \f \textbf{Knuth:} \ $dp[i][j] = \min_{i \le k < j} dp[i][k] + dp[k + 1][j] + c(i, j)$
-\f \quad also needs $c(b, c) \le c(a, d)$
-\f \quad $opt[i][j - 1] \le opt[i][j] \le opt[i + 1][j]$, \ loop by increasing length, \ $O(n^2)$
+\g also needs $c(b, c) \le c(a, d)$
+\g $opt[i][j - 1] \le opt[i][j] \le opt[i + 1][j]$, \ loop by increasing length, \ $O(n^2)$
 
 \m{Subsets} submasks of $m$ (0 is not visited), $O(3^n)$ over all $m$:
 \begin{Verbatim}[fontsize=\fontsize{12pt}{12.6pt}\selectfont]
@@ -135,7 +135,7 @@ for(int i = 0; i < n; i ++)
 \m{Persistent segtree} nodes in arrays (\c{lc, rc, val}), node 0 is the empty tree
 \f a point update copies the path: $\lceil \log_2 n \rceil + 1$ new nodes, returns the new root
 \f k-th smallest in $[l, r]$: version $i$ = the first $i$ elements counted by value
-\f \quad walk \c{root[r + 1]} and \c{root[l]} together, using the difference of counts
+\g walk \c{root[r + 1]} and \c{root[l]} together, using the difference of counts
 
 \m{Bellman--Ford} shortest paths from $s$ with negative weights, $O(nm)$
 \begin{Verbatim}[fontsize=\fontsize{12pt}{12.6pt}\selectfont]
@@ -185,7 +185,7 @@ if(f(m1) < f(m2)) l = m1; else r = m2;
 \f \c{multiset.count(x)} is $O(\log n\ +$ number of copies of $x)$
 \f \c{powl, logl, expl} are about $18\times$ slower than \c{pow, log, exp} on \c{double}
 \f \c{cin >> double} is slow: $3 \cdot 10^6$ numbers take 0.63 s, reading a string and parsing the digits by hand takes 0.12 s
-\f \quad fixed number of decimals: parse to an integer, divide once
+\g fixed number of decimals: parse to an integer, divide once
 
 \m{Counting states}
 \f $a + b + c \le N \Rightarrow abc \le (N / 3)^3$ \ ($N = 1500$: $1.25 \cdot 10^8$)

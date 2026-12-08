@@ -83,6 +83,7 @@ misc = root / "misc" / "zmisc.tex"
 if misc.exists():   # typeset prose, always the last section
     tex.append(r"\sect{zmisc}" + "\n" + r"{\raggedright\setlength{\parskip}{0pt}"
                r"\newcommand{\f}{\par\hangindent=1.6em\hangafter=1\hspace*{0.6em}\textbullet\ }"
+               r"\newcommand{\g}{\par\hangindent=2.9em\hangafter=1\hspace*{1.6em}--\ }"
                r"\newcommand{\m}[1]{\par\vspace{4pt}\hangindent=1.6em\hangafter=1\textbf{#1}\ \ }"
                r"\renewcommand{\c}[1]{\texttt{#1}}"
                + "\n" + misc.read_text() + r"\par}")
