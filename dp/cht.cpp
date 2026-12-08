@@ -5,7 +5,6 @@ class cht_chan
         info:
             * dynamic upper hull : add lines a * x + b in ANY order, query MAX of a * x + b at any x
             * for min : add(-a, -b) and negate the answer
-            * exact (integer floor division, no doubles)
             * p = last x (inclusive) at which this line is the best one
         warning:
             * query on an empty hull is undefined
