@@ -180,20 +180,7 @@ if(f(m1) < f(m2)) l = m1; else r = m2;
 \f \c{\&}, \c{|}, \c{\^{}}, \c{\~{}}, \c{<<}, \c{>>} work on whole bitsets, \ \c{b.to\_string()}
 \f size only known at run time: \c{template<int len = 1> void solve(int n)}, which calls \c{solve<min(len * 2, MAXLEN)>(n)} and returns when $n > len$, otherwise uses \c{bitset<len>}
 
-\m{\_\_int128} holds up to about $1.7 \cdot 10^{38}$, no \c{cin} or \c{cout}
-\begin{Verbatim}[fontsize=\fontsize{12pt}{12.6pt}\selectfont]
-void print(__int128 x) {
-  if(x < 0) cout << '-', x = -x;
-  string s;
-  do s += char('0' + x % 10), x /= 10; while(x > 0);
-  reverse(s.begin(), s.end()); cout << s;
-}
-__int128 read() {
-  string s; cin >> s; __int128 x = 0;
-  for(char c : s) if(c != '-') x = x * 10 + (c - '0');
-  return s[0] == '-' ? -x : x;
-}
-\end{Verbatim}
+\m{\_\_int128} holds up to about $1.7 \cdot 10^{38}$, no \c{cin}, \c{cout}, \c{to\_string} or \c{stoll}
 
 \m{Slow things}
 \f \c{multiset.count(x)} is $O(\log n\ +$ number of copies of $x)$
