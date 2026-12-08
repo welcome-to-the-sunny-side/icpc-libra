@@ -32,7 +32,7 @@ public:
         return v;
     }
 
-    // Returns largest i such that sum[0, i) <= c
+    // Returns largest i such that sum[0, i) <= c (values must be >= 0)
     int max_prefix(T c)
     {
         T v{};

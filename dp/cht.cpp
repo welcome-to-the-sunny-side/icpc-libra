@@ -8,7 +8,7 @@ class cht_chan
             * p = last x (inclusive) at which this line is the best one
         warning:
             * query on an empty hull is undefined
-            * a * x + b and differences of b must fit in int64_t
+            * a * x + b, and differences of a and of b, must fit in int64_t
     */
 public:
     struct line

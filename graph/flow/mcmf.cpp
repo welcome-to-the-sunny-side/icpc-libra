@@ -5,7 +5,7 @@ class mcmf_chan
         mc: O(V + E)
 
         info:
-            0-indexed, directed edges
+            0-indexed, directed edges, s != t
             add(u, v, c, w) returns the edge id (c = capacity, w = cost per unit)
             min_cost_flow(s, t, lim) returns {flow, cost}:
                 * flow = min(lim, max flow), cost = min cost to send that much

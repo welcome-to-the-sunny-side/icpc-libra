@@ -15,7 +15,7 @@ class connectivity_chan
                 * nodes [0, n) are the original nodes, nodes [n, n + b) are the blocks
                 * every block is adjacent to all the nodes in it
                 * u is an articulation point <=> bct[u].size() > 1
-                * a bridge is a block with exactly 2 nodes
+                * a bridge is a block with exactly 2 nodes (only if there are no multi-edges)
                 * an isolated node is in no block
     */
 public:

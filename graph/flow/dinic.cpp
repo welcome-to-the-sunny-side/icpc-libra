@@ -6,7 +6,7 @@ class dinic_chan
         mc: O(V + E)
 
         info:
-            0-indexed, directed edges
+            0-indexed, directed edges, s != t
             add(u, v, c) returns the edge id
             undirected edge: add(u, v, c, c)
             After calling max_flow(s, t):

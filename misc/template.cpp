@@ -1,5 +1,4 @@
 // g++ -std=c++17 -O2 -Wall -Wextra -Wshadow a.cpp -o a
-// debug : add -g -D_GLIBCXX_DEBUG -fsanitize=address,undefined -Dnatural_selection
 #include <bits/stdc++.h>
 using namespace std;
 
