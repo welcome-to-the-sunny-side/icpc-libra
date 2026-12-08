@@ -1,12 +1,14 @@
 /*
     tc: O(n * m * min(n, m))
     info:
-        * solves a * x = b over a PRIME mod, a is n x m, pass it augmented : a[i][m] = b[i], entries in [0, mod)
-        * returns -1 if there is no solution, otherwise the number of free variables (0 = unique solution)
-        * x = one solution (free variables set to 0), there are mod^(free) solutions
-        * rank = m - free
-        * determinant : product of the pivots, negated once per row swap (and 0 if rank < n)
-        * xor systems (mod 2) : keep each row as a bitset<M>, "row j -= f * row i" becomes a[j] ^= a[i], O(n * m * m / 64)
+        * solves n equations in m unknowns modulo a PRIME
+        * equation i is : a[i][0] * x[0] + ... + a[i][m - 1] * x[m - 1] = a[i][m]
+          (so each row has m + 1 entries, the last one is the right hand side, all in [0, mod))
+        * returns -1 if there is no solution
+        * otherwise returns the rank r, and x = one solution
+        * the number of solutions is mod^(m - r), so the solution is unique iff r == m
+        * determinant of a square matrix : product of the pivots before scaling, negated once per row swap, 0 if r < n
+        * xor systems (mod 2) : make each row a bitset, "subtract row" becomes a[i] ^= a[r], O(n * m * m / 64)
 */
 int gauss_chan(vector<vector<int64_t>> a, vector<int64_t> &x, int64_t mod)
 {
@@ -20,46 +22,45 @@ int gauss_chan(vector<vector<int64_t>> a, vector<int64_t> &x, int64_t mod)
     };
 
     int n = a.size(), m = (int)a[0].size() - 1;
-    vector<int> where(m, -1);
-    for(int col = 0, row = 0; col < m and row < n; col ++)
+    // piv[c] = the row used to eliminate column c, -1 if there is none (then x[c] is a free variable)
+    vector<int> piv(m, -1);
+    int r = 0;
+    for(int c = 0; c < m and r < n; c ++)
     {
-        int piv = row;
-        while(piv < n and a[piv][col] == 0)
-            piv ++;
-        if(piv == n)
+        // find a row at or below r that is non zero in column c, and bring it to row r
+        int p = r;
+        while(p < n and a[p][c] == 0)
+            p ++;
+        if(p == n)
             continue;
-        swap(a[piv], a[row]);
-        where[col] = row;
+        swap(a[p], a[r]);
 
-        int64_t inv = power(a[row][col], mod - 2);
-        for(int j = col; j <= m; j ++)
-            a[row][j] = a[row][j] * inv % mod;
+        // scale row r so that a[r][c] = 1
+        int64_t inv = power(a[r][c], mod - 2);
+        for(int j = c; j <= m; j ++)
+            a[r][j] = a[r][j] * inv % mod;
+
+        // subtract multiples of row r from every other row, so that column c is 0 everywhere else
         for(int i = 0; i < n; i ++)
-            if(i != row and a[i][col] != 0)
+            if(i != r and a[i][c] != 0)
             {
-                int64_t f = a[i][col];
-                for(int j = col; j <= m; j ++)
-                    a[i][j] = ((a[i][j] - f * a[row][j]) % mod + mod) % mod;
+                int64_t f = a[i][c];
+                for(int j = c; j <= m; j ++)
+                    a[i][j] = ((a[i][j] - f * a[r][j]) % mod + mod) % mod;
             }
-        row ++;
+
+        piv[c] = r ++;
     }
 
-    x.assign(m, 0);
-    int free = 0;
-    for(int j = 0; j < m; j ++)
-    {
-        if(where[j] == -1)
-            free ++;
-        else
-            x[j] = a[where[j]][m];
-    }
-    for(int i = 0; i < n; i ++)
-    {
-        int64_t s = 0;
-        for(int j = 0; j < m; j ++)
-            s = (s + a[i][j] * x[j]) % mod;
-        if(s != a[i][m])
+    // rows [r, n) now have only zeros on the left, so they say 0 = a[i][m]
+    for(int i = r; i < n; i ++)
+        if(a[i][m] != 0)
             return -1;
-    }
-    return free;
+
+    // row piv[c] now says x[c] + (some free variables) = a[piv[c]][m], take every free variable as 0
+    x.assign(m, 0);
+    for(int c = 0; c < m; c ++)
+        if(piv[c] != -1)
+            x[c] = a[piv[c]][m];
+    return r;
 }
