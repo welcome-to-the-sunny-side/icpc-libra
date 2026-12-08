@@ -1,15 +1,15 @@
 % misc section: typeset prose, included by pdf/build.py after the last code section
 % \m{label} starts an item, \f starts a new fact (own line) inside it, \c{code} is inline code
 
-\m{Flows with lower bounds} edge $u \to v$ with bounds $[l, c]$
-\f add $u \to v$ with cap $c - l$, \ $ex[v] \mathrel{+}= l$, \ $ex[u] \mathrel{-}= l$
-\f new $S', T'$: \ $ex[v] > 0$: $S' \to v$ cap $ex[v]$; \ $ex[v] < 0$: $v \to T'$ cap $-ex[v]$
-\f for an $s$--$t$ flow add $t \to s$ cap $\infty$ (a circulation needs no such edge)
-\f feasible $\iff$ maxflow$(S', T') = \sum_{ex[v] > 0} ex[v]$
-\f flow on an edge $= l\ +$ flow on its reduced edge
-\f max $s$--$t$ flow: $f_0 =$ flow on $t \to s$, delete that edge, run maxflow$(s, t)$ on the residual, answer $f_0 + extra$
-\f min $s$--$t$ flow: delete it, run maxflow$(t, s)$, answer $f_0 - extra$
-\f with costs: same network with mcmf, add the constant $\sum l \cdot w$
+\m{Flows with demands} edge $u \to v$ must have flow in $[d, c]$
+\f \c{dinic\_chan g(n + 2)}, new source $s' = n$, new sink $t' = n + 1$
+\f for each edge ($u \to v$, $d$, $c$): \c{g.add(s', v, d)}, \c{g.add(u, t', d)}, \c{g.add(u, v, c - d)}
+\f \c{id = g.add(t, s, inf)}
+\f a valid flow exists $\iff$ \c{g.max\_flow(s', t')} $= \sum d$
+\f flow on an original edge $= d\ +$ flow on its \c{add(u, v, c - d)} edge
+\f max or min valid flow: \c{f0 = g.e[id \^{} 1].c}, then \c{g.e[id].c = g.e[id \^{} 1].c = 0}
+\f \quad max $=$ \c{f0 + g.max\_flow(s, t)}
+\f \quad min $=$ \c{f0 - g.max\_flow(t, s)}
 
 \m{Bipartite} $M$ = max matching
 \f min vertex cover $= M$ (K\"onig)
