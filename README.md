@@ -1,3 +1,3 @@
 ICPC library for team "teamu"
 
-notebook pdf: `python3 pdf/build.py --compact` -> `pdf/out/notebook_compact.pdf` (see todo.md)
+notebook: `notebook.pdf` (rebuild it with `python3 pdf/build.py --compact`, see todo.md)
