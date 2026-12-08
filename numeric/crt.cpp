@@ -1,5 +1,4 @@
-// returns {g, x, y} with a * x + b * y = g = gcd(a, b)
-// |x| <= b / g and |y| <= a / g (for a, b > 0), so nothing overflows
+// returns {g, x, y}, a * x + b * y = g = gcd(a, b)
 array<int64_t, 3> ext_gcd_chan(int64_t a, int64_t b)
 {
     if(b == 0)
@@ -11,13 +10,15 @@ array<int64_t, 3> ext_gcd_chan(int64_t a, int64_t b)
 /*
     tc: O(n log(max))
     info:
-        * finds x with x = a[i] (mod m[i]) for all i, moduli need NOT be coprime
-        * returns {x, l} with l = lcm of all m[i] and 0 <= x < l (every solution is x + k * l)
-        * returns {-1, -1} if there is no solution
-        * a[i] can be negative or >= m[i]
-        * inverse of a mod m (gcd(a, m) = 1) : ext_gcd_chan(a, m)[1], then normalise into [0, m)
+        * x = a[i] (mod m[i]) for all i
+        * moduli need NOT be coprime
+        * returns {x, lcm} with 0 <= x < lcm
+        * returns {-1, -1} if no solution
+        * a[i] may be negative or >= m[i]
+        * inverse of a mod m (coprime) :
+          ext_gcd_chan(a, m)[1], fix sign
     warning:
-        * the lcm must fit in a int64_t
+        * the lcm must fit in int64_t
 */
 array<int64_t, 2> crt_chan(const vector<int64_t> &a, const vector<int64_t> &m)
 {

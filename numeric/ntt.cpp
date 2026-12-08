@@ -4,14 +4,13 @@ class ntt_chan
     /*
         tc: O(n log(n))
         info:
-            * self contained (no mod int), values are ints in [0, mod)
-            * mod must be an ntt prime (2^k divides mod - 1 with 2^k >= result size), g a primitive root
+            * plain ints in [0, mod), reduce inputs first
+            * mod = ntt prime, g = primitive root
             * 998244353 : g = 3, max size 2^23
-            * other pairs : (1004535809, 3), (469762049, 3), (167772161, 3)
-            * multiply(a, b)[k] = sum of a[i] * b[k - i]
-            * usage : ntt_chan<>::multiply(a, b), or ntt_chan<1004535809, 3>::multiply(a, b)
-        warning:
-            * inputs to multiply must already be reduced into [0, mod)
+            * also (1004535809, 3), (469762049, 3)
+            * multiply(a, b)[k] = sum a[i] * b[k - i]
+            * ntt_chan<>::multiply(a, b)
+            * ntt_chan<1004535809, 3>::multiply(a, b)
     */
 public:
     static int power(int64_t a, int64_t b)
@@ -100,10 +99,11 @@ public:
 
 /*
     info:
-        * EXACT product (no mod) of non negative polynomials, via two primes + crt
-        * correct iff every true coefficient is < 998244353 * 1004535809 ~ 1.0028e18
-        * for a product under some other mod (say 1e9 + 7) the true coefficients reach
-          n * mod^2 ~ 1e23, so that needs a third prime (469762049) and __int128
+        * EXACT product (no mod), inputs >= 0
+        * needs every true coefficient < 1e18
+          (two primes + crt)
+        * product under another mod (1e9 + 7):
+          needs a third prime and __int128
 */
 vector<int64_t> exact_multiply_chan(const vector<int64_t> &a, const vector<int64_t> &b)
 {
