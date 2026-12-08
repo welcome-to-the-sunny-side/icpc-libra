@@ -19,7 +19,7 @@
 \f a matching covering all of $L$ exists $\iff |N(S)| \ge |S|$ for every $S \subseteq L$ (Hall)
 
 \m{DAG path cover} min number of paths covering all $n$ nodes
-\f build a bipartite graph: left copy and right copy of every node, edge (left $u$, right $v$) for each edge $u \to v$; let $M$ = a max matching in it
+\f build a bipartite graph: left copy and right copy of every node, edge (left $u$, right $v$) for each edge $u \to v$, let $M$ = a max matching in it
 \f node disjoint paths: $n - |M|$
 \f paths may share nodes: the same on the transitive closure
 \f max antichain $=$ min chain cover (Dilworth)
@@ -31,7 +31,7 @@
 \f fine up to $n \approx 300$--$500$
 
 \m{Closure} max weight set of nodes where picking $u$ forces picking $v$
-\f $w_u > 0$: $s \to u$ cap $w_u$; \ $w_u < 0$: $u \to t$ cap $-w_u$; \ $u \to v$ cap $\infty$
+\f $w_u > 0$: $s \to u$ cap $w_u$, \ $w_u < 0$: $u \to t$ cap $-w_u$, \ $u \to v$ cap $\infty$
 \f answer $= \sum_{w_u > 0} w_u\ -$ mincut, \ picked $=$ the $s$ side
 
 \m{Hashing}
@@ -58,10 +58,10 @@
 
 \m{$ax + by = c$} solvable $\iff g = \gcd(a, b)$ divides $c$
 \f with $a x_0 + b y_0 = g$: \ $x = x_0 \cdot c / g + k \cdot b / g$, \ $y = y_0 \cdot c / g - k \cdot a / g$
-\f $ax \equiv b \pmod n$: solve $ax + ny = b$; \ $\gcd(a, n)$ solutions mod $n$
+\f $ax \equiv b \pmod n$: solve $ax + ny = b$, \ $\gcd(a, n)$ solutions mod $n$
 
 \m{Discrete log} $a^x \equiv b \pmod m$, \ $\gcd(a, m) = 1$, \ $O(\sqrt m)$
-\f $n = \lceil \sqrt m \rceil$; \ store $b \cdot a^j$ for $0 \le j < n$ in a hash map, keeping the largest $j$
+\f $n = \lceil \sqrt m \rceil$, \ store $b \cdot a^j$ for $0 \le j < n$ in a hash map, keeping the largest $j$
 \f the first $i \in [1, n]$ with $a^{in}$ in the map gives the min $x \ge 1$: \ $x = in - j$
 
 \m{Number theory}
@@ -81,7 +81,7 @@
 \f $\sum_k \binom{n}{k}^2 = \binom{2n}{n}$, \quad $\sum_k k \binom{n}{k} = n\, 2^{n - 1}$
 \f $\sum_k \binom{n - k}{k} = F_{n + 1}$
 \f $n$ identical things to $p$ people: $\binom{n + p - 1}{p - 1}$
-\f Catalan: \ $C_n = \frac{1}{n + 1} \binom{2n}{n} = \sum_{k = 0}^{n - 1} C_k C_{n - 1 - k}$; \ $1, 1, 2, 5, 14, 42, 132$
+\f Catalan: \ $C_n = \frac{1}{n + 1} \binom{2n}{n} = \sum_{k = 0}^{n - 1} C_k C_{n - 1 - k}$, \ $1, 1, 2, 5, 14, 42, 132$
 
 \m{Trees}
 \f labelled trees on $n$ nodes: $n^{n - 2}$
@@ -102,7 +102,7 @@
 
 \m{Aliens} $f(k) =$ best cost using exactly $k$ things, convex in $k$ (min version)
 \f for a penalty $\lambda$: minimise cost $+\ \lambda \cdot$ count with no limit, keep (value, count)
-\f break ties towards the smaller count; \ count is non increasing in $\lambda$
+\f break ties towards the smaller count, \ count is non increasing in $\lambda$
 \f binary search the smallest $\lambda$ with count $\le k$
 \f answer $= value(\lambda) - \lambda k$ \ (use $k$, NOT the count found)
 \f integer costs: integer $\lambda$ is enough
@@ -111,7 +111,7 @@
 \begin{Verbatim}[fontsize=\fontsize{12pt}{12.6pt}\selectfont]
 for(int s = m; s; s = (s - 1) & m)
 \end{Verbatim}
-sum over submasks, $O(n 2^n)$ \ (supermasks: flip the condition; inverse: \c{-=}):
+sum over submasks, $O(n 2^n)$ \ (supermasks: flip the condition, inverse: \c{-=}):
 \begin{Verbatim}[fontsize=\fontsize{12pt}{12.6pt}\selectfont]
 for(int i = 0; i < n; i ++)
   for(int m = 0; m < (1 << n); m ++)
@@ -130,7 +130,7 @@ for(int i = 0; i < n; i ++)
 
 \m{Insert only into a static structure}
 \f one structure per set bit of the element count, merge equal sizes (as in binary addition)
-\f a query combines $O(\log n)$ answers; \ total build cost gets one extra $\log$
+\f a query combines $O(\log n)$ answers, \ total build cost gets one extra $\log$
 
 \m{Shortest paths}
 \f Bellman--Ford: $n - 1$ rounds over all edges (skip $d[u] = \infty$), stop early if nothing changes
@@ -150,7 +150,7 @@ for(int i = 0; i < n; i ++)
 \f \c{multiset.count(x)} is $O(\log n\ +$ occurrences$)$
 \f \c{\_\_int128} has no I/O: print digit by digit
 \f \c{powl, logl, expl} are about $18\times$ slower than the \c{double} versions
-\f \c{cin >> double} is slow ($3 \cdot 10^6$ numbers: 0.63 s); \ string + parsing digits by hand: 0.12 s
+\f \c{cin >> double} is slow ($3 \cdot 10^6$ numbers: 0.63 s), \ string + parsing digits by hand: 0.12 s
 \f \quad fixed number of decimals: parse to an integer, divide once
 
 \m{Counting states}
