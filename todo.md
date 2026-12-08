@@ -60,3 +60,9 @@
 - gaussian elimination, linear diophantine: the user is looking into them
 - to raise: miller-rabin + pollard rho, floor sum, discrete log
 - testing: stress crt (big moduli, overflow limits), sieve, ntt at full size and time it
+
+## pdf build
+- `python3 pdf/build.py [--compact]` -> pdf/out/ (xelatex, TeX Gyre TermesX 12 pt like the old trd.pdf, 2.54 cm margins, two columns)
+- preliminary (12-08, 32 files, 2032 lines): plain = 22 pages, compact (clang-format, 2-space, attached braces) = 18 pages
+- fill in UNIVERSITY / TEAM in pdf/build.py
+- still loose: header comments keep their 4-space indent and wrap in compact mode; long signatures wrap; no table of contents

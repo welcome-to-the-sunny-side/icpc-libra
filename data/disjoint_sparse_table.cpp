@@ -1,6 +1,7 @@
 template <typename T>
 class disjoint_sparse_table_chan
 {
+    // O(n)/O(1) monoid range queries
 public:
     int n;
     vector<vector<T>> mat;
