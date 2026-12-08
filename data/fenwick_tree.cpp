@@ -18,10 +18,7 @@ public:
     {
         assert(0 <= x && x < n);
         while (x < n)
-        {
-            fenw[x] += v;
-            x |= x + 1;
-        }
+            fenw[x] += v, x |= x + 1;
     }
 
     // sum of prefix [0, .. x] 
@@ -31,10 +28,7 @@ public:
         assert(0 <= x && x <= n);
         T v{};
         while (x > 0)
-        {
-            v += fenw[x - 1];
-            x &= x - 1;
-        }
+            v += fenw[x - 1], x &= x - 1;
         return v;
     }
 
@@ -50,10 +44,7 @@ public:
                 auto nv = v;
                 nv += fenw[at + len - 1];
                 if (!(c < nv))
-                {
-                    v = nv;
-                    at += len;
-                }
+                    v = nv, at += len;
             }
         }
         assert(0 <= at && at <= n);

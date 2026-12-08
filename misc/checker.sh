@@ -1,4 +1,5 @@
-# stress test : gen.cpp, brute.cpp, sol.cpp, then "bash checker.sh"
+# stress test : gen.cpp, brute.cpp, sol.cpp
+# run with "bash checker.sh"
 set -e
 g++ -std=c++17 -O2 gen.cpp -o gen
 g++ -std=c++17 -O2 brute.cpp -o brute

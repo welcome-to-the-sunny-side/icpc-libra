@@ -4,7 +4,6 @@ vector<int> kmp_table(const T &s)
     /*
         tc: O(|s|)
         mc: O(|s|)
-
         info:
             p[i] = length of the longest PROPER prefix of s[0, 1, .. i] which is also its suffix
     */
@@ -28,7 +27,6 @@ vector<int> kmp_search(const T &s, const T &w, const vector<int> &p)
     /*
         tc: O(|s| + |w|)
         mc: O(|w|)
-
         info:
             finds 0-indexed positions of occurences of s in w
             p is kmp table of s

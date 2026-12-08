@@ -1,0 +1,41 @@
+// #include<bits/extc++.h>
+#include <ext/pb_ds/assoc_container.hpp>
+
+struct splitmix64_hash {
+    static uint64_t splitmix64(uint64_t x) {
+        // http://xorshift.di.unimi.it/splitmix64.c
+        x += 0x9e3779b97f4a7c15;
+        x = (x ^ (x >> 30)) * 0xbf58476d1ce4e5b9;
+        x = (x ^ (x >> 27)) * 0x94d049bb133111eb;
+        return x ^ (x >> 31);
+    }
+
+    size_t operator()(uint64_t x) const {
+        static const uint64_t FIXED_RANDOM = std::chrono::steady_clock::now().time_since_epoch().count();
+        return splitmix64(x + FIXED_RANDOM);
+    }
+};
+
+template <typename K, typename V, typename Hash = splitmix64_hash>
+using hash_map = __gnu_pbds::gp_hash_table<K, V, Hash>;
+
+template <typename K, typename Hash = splitmix64_hash>
+using hash_set = hash_map<K, __gnu_pbds::null_type, Hash>;
+
+template <typename K, typename V, typename Comp = std::less<K>>
+using ordered_map = __gnu_pbds::tree<
+    K, V, Comp,
+    __gnu_pbds::rb_tree_tag,
+    __gnu_pbds::tree_order_statistics_node_update
+>;
+
+template <typename K, typename Comp = std::less<K>>
+using ordered_set = ordered_map<K, __gnu_pbds::null_type, Comp>;
+
+// Supports
+//  auto iterator = ordered_set().find_by_order(idx); // (0-indexed)
+//  int num_strictly_smaller = ordered_set().order_of_key(key);
+// Multiset: ordered_set<int, less_equal<int>> s;
+//  order_of_key(x) is still the number of elements < x
+//  s.erase(x) and s.find(x) do NOT work, erase one copy of x (must be present) with:
+//  s.erase(s.find_by_order(s.order_of_key(x)));

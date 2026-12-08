@@ -3,26 +3,18 @@ class mo_chan
 {
     /*
         info:
-            - 0 indexed
-            - mode = 1 for the regular query order, mode = 2 for the fancier one
+            0 indexed
+            mode = 1 for the regular query order, mode = 2 for the fancier one
         usage:
-            - one provides external add(array index)/delete(array index)/query(query index) functions  
-            - naturally, you'll have to maintain the window aggregate externally too
-            - so for range sum queries, the external helpers are:
+            one provides external add(array index)/delete(array index)/query(query index) functions  
+            naturally, you'll have to maintain the window aggregate externally too
+            so for range sum queries, the external helpers are:
                 int64_t sum = 0;
-                auto add = [&](int i) -> void
-                {
-                    sum += a[i];
-                };
-                auto rem = [&](int i) -> void
-                {
-                    sum -= a[i];
-                };
+                auto add = [&](int i) -> void {sum += a[i];};
+                auto rem = [&](int i) -> void {sum -= a[i];};
                 vector<int64_t> ans(q);
                 auto query = [&](int i) -> void
-                {
-                    ans[i] = sum;
-                };
+                {ans[i] = sum;};
     */
 public:
     int n, q;
@@ -45,12 +37,7 @@ public:
         {
             a[0] /= B, b[0] /= B;
             if(a[0] == b[0])
-            {
-                if(a[0] & 1)
-                    return a[1] > b[1];
-                else
-                    return b[1] > a[1];
-            }
+                return ((a[0] & 1) ? (a[1] > b[1]) : (b[1] > a[1]));
             return a[0] < b[0];
         };
         
@@ -66,14 +53,10 @@ public:
         int l = 0, r = -1;
         for(auto [nl, nr, qi] : qr)
         {
-            while(l > nl)
-                add(-- l);
-            while(r < nr)
-                add(++ r);
-            while(l < nl)
-                rem(l ++);
-            while(r > nr)
-                rem(r --);
+            while(l > nl) add(-- l);
+            while(r < nr) add(++ r);
+            while(l < nl) rem(l ++);
+            while(r > nr) rem(r --);
             query(qi);
         }
     }

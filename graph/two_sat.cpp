@@ -5,7 +5,7 @@ class two_sat_chan
 
         info:
             requires condenser_chan
-            n variables, 0-indexed
+            0-indexed
             node 2 * i + 1 is (x_i = true), node 2 * i is (x_i = false)
             add_or(a, va, b, vb): adds clause (x_a == va) or (x_b == vb)
             set(a, va): forces x_a == va
