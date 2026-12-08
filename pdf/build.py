@@ -13,8 +13,8 @@ from pygments.lexers import CppLexer, BashLexer
 from pygments.formatters import LatexFormatter
 from nbstyle import NotebookStyle
 
-UNIVERSITY = "UNIVERSITY NAME"   # TODO
-TEAM = "TEAM NAME"               # TODO
+UNIVERSITY = "IIIT Bangalore"
+TEAM = "teamu"
 
 # section title = file name with spaces, unless overridden here
 TITLES = {
