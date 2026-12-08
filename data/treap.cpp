@@ -5,12 +5,12 @@ class treap_chan
         tc: O(log(n)) expected per operation
         info:
             * implicit treap : a sequence indexed by position (0 indexed, ranges are inclusive [l, r])
-            * info / tag are the same classes as for segtree_chan, info() must be the identity
-            * tags are applied as apply_to(x, 0, len - 1) : only the LENGTH of the range is right, not its position
+            * info / tag like for segtree, info() must be the identity
+            * tags are applied as apply_to(x, 0, len - 1) (only the LENGTH of the range is right!)
             * node 0 is null, nodes live in t, root is the main sequence
             * split / merge are public : cut a range out into its own treap id and merge it back anywhere
-            * ragg = aggregate read right to left, needed only for reverse with a non commutative unite
-              (delete ragg everywhere if unite is commutative or reverse is not used)
+        warning:
+            * reverse is only correct if unite is COMMUTATIVE (else keep a second, right to left aggregate and swap the two in flip)
     */
 public:
     struct node
@@ -18,7 +18,7 @@ public:
         int l = 0, r = 0, sz = 0;
         uint32_t pri = 0;
         bool rev = false;
-        info val, agg, ragg;
+        info val, agg;
         tag lz;
     };
     vector<node> t;
@@ -36,7 +36,7 @@ public:
     {
         t.emplace_back();
         t.back().sz = 1, t.back().pri = rng();
-        t.back().val = t.back().agg = t.back().ragg = x;
+        t.back().val = t.back().agg = x;
         return (int)t.size() - 1;
     }
     void pull(int v)
@@ -44,7 +44,6 @@ public:
         int l = t[v].l, r = t[v].r;
         t[v].sz = t[l].sz + 1 + t[r].sz;
         t[v].agg = t[l].agg.unite(t[v].val).unite(t[r].agg);
-        t[v].ragg = t[r].ragg.unite(t[v].val).unite(t[l].ragg);
     }
     void apply(int v, const tag &x)
     {
@@ -52,7 +51,6 @@ public:
             return;
         x.apply_to(t[v].val, 0, 0);
         x.apply_to(t[v].agg, 0, t[v].sz - 1);
-        x.apply_to(t[v].ragg, 0, t[v].sz - 1);
         x.apply_to(t[v].lz);
     }
     void flip(int v)
@@ -60,7 +58,6 @@ public:
         if(v == 0)
             return;
         swap(t[v].l, t[v].r);
-        swap(t[v].agg, t[v].ragg);
         t[v].rev ^= 1;
     }
     void push(int v)

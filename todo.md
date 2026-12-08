@@ -78,6 +78,6 @@
 - persistent segtree: prose note in misc only, no template
 - number theory: which parts matter most, undecided (candidates: gaussian elimination, miller-rabin + pollard rho, floor sum; prose only for discrete log, linear diophantine)
 - done 12-08: data/treap.cpp (implicit, info/tag as segtree_chan, 162 lines), numeric/factorize.cpp (miller rabin + rho), numeric/gauss.cpp (mod prime), numeric/floor_sum.cpp
-- treap is long (162): ragg (reverse aggregate) and the header comment are the trimmable parts
+- treap: ragg cut (the user, 12-08); reverse needs a commutative unite, noted in its header
 - lct: only if pages remain after misc, else WF notebook
 - testing: treap at scale + timing, factorize on many random 62-bit numbers, gauss with large prime mod
