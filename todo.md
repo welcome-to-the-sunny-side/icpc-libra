@@ -65,4 +65,5 @@
 - `python3 pdf/build.py [--compact]` -> pdf/out/ (xelatex, TeX Gyre TermesX 12 pt like the old trd.pdf, 2.54 cm margins, two columns)
 - preliminary (12-08, 32 files, 2032 lines): plain = 22 pages, compact (clang-format, 2-space, attached braces) = 18 pages
 - fill in UNIVERSITY / TEAM in pdf/build.py
-- still loose: header comments keep their 4-space indent and wrap in compact mode; long signatures wrap; no table of contents
+- highlighting: pygments with pdf/nbstyle.py (colours as in the old notebook), numbered headings, column rule, "Page x of N"; with these: plain 23 pages, compact 19
+- still loose: header comments keep their 4-space indent and wrap in compact mode; long signatures wrap; section titles are file paths

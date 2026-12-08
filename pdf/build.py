@@ -6,7 +6,12 @@ usage: python3 pdf/build.py [--compact] [--out NAME]
 format (Chennai 2026 rules): A4, one side, margins 2.54 cm, Times 12 pt,
 page number top right, university + team name top left, at most 25 pages
 """
-import subprocess, sys, pathlib, shutil
+import subprocess, sys, pathlib
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from pygments import highlight
+from pygments.lexers import CppLexer, BashLexer
+from pygments.formatters import LatexFormatter
+from nbstyle import NotebookStyle
 
 UNIVERSITY = "UNIVERSITY NAME"   # TODO
 TEAM = "TEAM NAME"               # TODO
@@ -25,20 +30,25 @@ def source(p):
                               capture_output=True, text=True, check=True).stdout
     return p.read_text()
 
+fmt = LatexFormatter(style=NotebookStyle, verboptions=r"breaklines,breakindent=1em,breaksymbolleft={},fontsize=\fontsize{12pt}{12.6pt}\selectfont")
+
 tex = [r"""\documentclass[12pt,a4paper,twocolumn]{article}
-\usepackage[margin=2.54cm,headsep=0.4cm]{geometry}
+\usepackage[margin=2.54cm,headsep=0.5cm]{geometry}
 \usepackage{fontspec}
 \setmainfont{TeX Gyre TermesX}
-\usepackage{fancyhdr,listings}
+\setmonofont{TeX Gyre TermesX}
+\usepackage{fancyhdr,lastpage,xcolor}
+\usepackage{fvextra}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{""" + UNIVERSITY + " --- " + TEAM + r"""}
-\fancyhead[R]{\thepage}
-\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{""" + UNIVERSITY + " -- " + TEAM + r"""}
+\fancyhead[R]{Page \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
 \setlength{\columnsep}{0.5cm}
+\setlength{\columnseprule}{0.4pt}
 \setlength{\parindent}{0pt}
-\lstset{basicstyle=\rmfamily\fontsize{12pt}{12.4pt}\selectfont,columns=fullflexible,keepspaces=true,
-breaklines=true,breakatwhitespace=false,tabsize=2,showstringspaces=false,
-aboveskip=2pt,belowskip=2pt,literate={~}{{\textasciitilde}}1 {^}{{\textasciicircum}}1}
+""" + fmt.get_style_defs() + r"""
+\newcounter{sec}
+\newcommand{\sect}[1]{\stepcounter{sec}\vspace{4pt}{\large\textbf{\thesec\quad #1}}\par\vspace{1pt}}
 \begin{document}
 """]
 total = 0
@@ -46,12 +56,15 @@ for p in files:
     src = source(p).rstrip("\n")
     total += src.count("\n") + 1
     title = str(p.relative_to(root).with_suffix("")).replace("_", r"\_")
-    tex.append(r"\textbf{" + title + "}\n" + r"\begin{lstlisting}" + "\n" + src + "\n" + r"\end{lstlisting}" + "\n")
+    lexer = BashLexer() if p.suffix == ".sh" else CppLexer()
+    tex.append(r"\sect{" + title + "}\n" + highlight(src, lexer, fmt))
 tex.append(r"\end{document}")
 (out / f"{name}.tex").write_text("\n".join(tex))
-r = subprocess.run(["xelatex", "-interaction=nonstopmode", "-halt-on-error", f"{name}.tex"], cwd=out, capture_output=True, text=True)
-if r.returncode != 0:
-    print(r.stdout[-3000:]); sys.exit(1)
+for _ in range(2):   # twice, for "Page x of N"
+    r = subprocess.run(["xelatex", "-interaction=nonstopmode", "-halt-on-error", f"{name}.tex"],
+                       cwd=out, capture_output=True, text=True)
+    if r.returncode != 0:
+        print(r.stdout[-3000:]); sys.exit(1)
 pages = subprocess.run(["pdfinfo", str(out / f"{name}.pdf")], capture_output=True, text=True).stdout
 pages = [l for l in pages.splitlines() if l.startswith("Pages")][0].split()[1]
 print(f"{name}.pdf: {len(files)} files, {total} source lines, {pages} pages")
