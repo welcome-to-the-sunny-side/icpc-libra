@@ -44,17 +44,10 @@
 \f NEVER natural overflow mod $2^{64}$ with a polynomial hash
 \f substring $[l, r]$: compare $(pre_{r+1} - pre_l) \cdot P^{n - l}$
 
-\m{Primes}
-\f ntt, all with $g = 3$: \ $998244353$, \ $1004535809$, \ $469762049$, \ $167772161$
-\f $10^9 + 7$, \ $10^9 + 9$, \ $406492001$
-\f $2^{61} - 1$, \ $10^{18} + 3$, \ $10^{18} + 9$
-
 \m{Mod}
 \f $p$ prime: $a^{-1} = a^{p - 2}$
 \f power: \c{for(; b; b >>= 1, a = a * a \% m) if(b \& 1) r = r * a \% m;}
 \f any $m$ with $\gcd(a, m) = 1$: $x$ from \c{ext\_gcd\_chan(a, m)}
-\f all inverses: $inv[1] = 1$, \ $inv[i] = -\lfloor p / i \rfloor \cdot inv[p \bmod i]$
-\f factorials: $ifac[n] = fac[n]^{-1}$, then $ifac[i - 1] = ifac[i] \cdot i$ \ (arrays of size $n + 1$)
 \f huge exponent $b$, any $m$, with $\varphi$ = Euler's totient: if $b \ge \varphi(m)$ then $a^b \equiv a^{(b \bmod \varphi(m)) + \varphi(m)} \pmod m$, otherwise use $b$ as is
 \f product of all but one element: prefix and suffix products, NOT division (zeros)
 
@@ -168,7 +161,6 @@ if(f(m1) < f(m2)) l = m1; else r = m2;
 \f \c{\_\_builtin\_clzll(x)}: number of zero bits at the top (most significant end) of $x$, so highest set bit $= 63\ -$ \c{clzll(x)}
 \f \c{\_\_builtin\_ctzll(x)}: number of zero bits at the bottom (least significant end), so lowest set bit $=$ \c{ctzll(x)}
 \f \c{\_\_builtin\_popcountll(x)}: number of one bits
-\f \c{\_\_builtin\_parityll(x)}: number of one bits mod 2
 \f clz and ctz of 0 are undefined
 
 \m{Bitset} \c{bitset<1000> b}, the size must be a compile time constant, all operations cost $N / 64$
