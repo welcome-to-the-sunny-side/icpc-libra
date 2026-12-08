@@ -30,9 +30,11 @@
 \f \quad or use cost $C - a[i][j]$ with $C \ge \max a$: answer $= nC\ -$ result
 \f fine up to $n \approx 500$ with \c{mcmf\_chan} ($n = 500$: 0.45 s, $n = 1000$: 11 s)
 
-\m{Closure} max weight set of nodes where picking $u$ forces picking $v$
-\f $w_u > 0$: $s \to u$ cap $w_u$, \ $w_u < 0$: $u \to t$ cap $-w_u$, \ $u \to v$ cap $\infty$
-\f answer $= \sum_{w_u > 0} w_u\ -$ mincut, \ picked $=$ the $s$ side
+\m{Max weight closure (project selection)} nodes have weights $w$ (can be negative), some pairs say ``taking $u$ requires taking $v$'', find the max total weight of a valid set
+\f $w[u] > 0$: add $s \to u$ with cap $w[u]$
+\f $w[u] < 0$: add $u \to t$ with cap $-w[u]$
+\f $u$ requires $v$: add $u \to v$ with cap $\infty$
+\f answer $=$ (sum of positive $w$) $-$ min cut, the set taken $=$ nodes on the $s$ side
 
 \m{Hashing}
 \f sequence: $\sum a_i P^i$
