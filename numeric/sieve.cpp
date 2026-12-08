@@ -27,7 +27,7 @@ public:
             }
             for(int p : pr)
             {
-                if(p > lp[i] or 1LL * i * p > n)
+                if(p > lp[i] or int64_t(1) * i * p > n)
                     break;
                 lp[i * p] = p;
                 if(p == lp[i])

@@ -67,3 +67,7 @@
 - fill in UNIVERSITY / TEAM in pdf/build.py
 - highlighting: pygments with pdf/nbstyle.py (colours as in the old notebook), numbered headings, column rule, "Page x of N"; with these: plain 23 pages, compact 19
 - still loose: header comments keep their 4-space indent and wrap in compact mode; long signatures wrap; section titles are file paths
+
+## style rules (the user's)
+- never `long long`: use int64_t / uint64_t (int64_t(1) * x, not 1LL * x)
+- cut 12-08: offline deletion, krt

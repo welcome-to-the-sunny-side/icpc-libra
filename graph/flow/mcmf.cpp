@@ -19,21 +19,21 @@ public:
     struct edge
     {
         int to;
-        long long c, w;
+        int64_t c, w;
     };
-    static constexpr long long inf = 4e18;
+    static constexpr int64_t inf = 4e18;
 
     int n;
     bool neg;
     vector<edge> e;
     vector<vector<int>> adj;
-    vector<long long> pot, dis;
+    vector<int64_t> pot, dis;
     vector<int> pre;
 
     mcmf_chan(int n, bool neg = false) : 
         n(n), neg(neg), adj(n), pot(n), dis(n), pre(n) {};
 
-    int add(int u, int v, long long c, long long w)
+    int add(int u, int v, int64_t c, int64_t w)
     {
         adj[u].push_back(e.size());
         e.push_back({v, c, w});
@@ -65,7 +65,7 @@ public:
     {
         fill(dis.begin(), dis.end(), inf);
         dis[s] = 0;
-        priority_queue<pair<long long, int>, vector<pair<long long, int>>, greater<>> pq;
+        priority_queue<pair<int64_t, int>, vector<pair<int64_t, int>>, greater<>> pq;
         pq.push({0, s});
         while(!pq.empty())
         {
@@ -76,7 +76,7 @@ public:
             for(auto id : adj[u])
             {
                 int v = e[id].to;
-                long long nd = d + e[id].w + pot[u] - pot[v];
+                int64_t nd = d + e[id].w + pot[u] - pot[v];
                 if(e[id].c > 0 and nd < dis[v])
                     dis[v] = nd, pre[v] = id, pq.push({nd, v});
             }
@@ -84,12 +84,12 @@ public:
         return dis[t] != inf;
     }
 
-    pair<long long, long long> min_cost_flow(int s, int t, long long lim = inf)
+    pair<int64_t, int64_t> min_cost_flow(int s, int t, int64_t lim = inf)
     {
         if(neg)
             bellman_ford(s);
 
-        long long flow = 0, cost = 0;
+        int64_t flow = 0, cost = 0;
         while(flow < lim and dijkstra(s, t))
         {
             for(int u = 0; u < n; u ++)
@@ -99,7 +99,7 @@ public:
             // v UNCOMMENT IF YOU WANT ANY-FLOW 
             // if(pot[t] - pot[s] >= 0) break;
 
-            long long f = lim - flow;
+            int64_t f = lim - flow;
             for(int u = t; u != s; u = e[pre[u] ^ 1].to)
                 f = min(f, e[pre[u]].c);
             for(int u = t; u != s; u = e[pre[u] ^ 1].to)

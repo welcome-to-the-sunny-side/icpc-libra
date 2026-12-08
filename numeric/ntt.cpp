@@ -14,9 +14,9 @@ class ntt_chan
             * inputs to multiply must already be reduced into [0, mod)
     */
 public:
-    static int power(long long a, long long b)
+    static int power(int64_t a, int64_t b)
     {
-        long long r = 1;
+        int64_t r = 1;
         for(a %= mod; b > 0; b >>= 1, a = a * a % mod)
             if(b & 1)
                 r = r * a % mod;
@@ -48,7 +48,7 @@ public:
                 for(int i = 1 << (k - 1); i < (1 << k); i ++)
                 {
                     roots[2 * i] = roots[i];
-                    roots[2 * i + 1] = 1LL * roots[i] * e % mod;
+                    roots[2 * i + 1] = int64_t(1) * roots[i] * e % mod;
                 }
                 k ++;
             }
@@ -63,7 +63,7 @@ public:
                 for(int j = 0; j < len; j ++)
                 {
                     int u = a[i + j];
-                    int v = 1LL * a[i + j + len] * roots[len + j] % mod;
+                    int v = int64_t(1) * a[i + j + len] * roots[len + j] % mod;
                     a[i + j] = (u + v >= mod ? u + v - mod : u + v);
                     a[i + j + len] = (u - v < 0 ? u - v + mod : u - v);
                 }
@@ -73,7 +73,7 @@ public:
             reverse(a.begin() + 1, a.end());
             int inv_n = power(n, mod - 2);
             for(int &x : a)
-                x = 1LL * x * inv_n % mod;
+                x = int64_t(1) * x * inv_n % mod;
         }
     }
 
@@ -90,7 +90,7 @@ public:
         a.resize(n), b.resize(n);
         ntt(a, false), ntt(b, false);
         for(int i = 0; i < n; i ++)
-            a[i] = 1LL * a[i] * b[i] % mod;
+            a[i] = int64_t(1) * a[i] * b[i] % mod;
         ntt(a, true);
 
         a.resize(need);
@@ -105,9 +105,9 @@ public:
         * for a product under some other mod (say 1e9 + 7) the true coefficients reach
           n * mod^2 ~ 1e23, so that needs a third prime (469762049) and __int128
 */
-vector<long long> exact_multiply_chan(const vector<long long> &a, const vector<long long> &b)
+vector<int64_t> exact_multiply_chan(const vector<int64_t> &a, const vector<int64_t> &b)
 {
-    const long long m1 = 998244353, m2 = 1004535809;
+    const int64_t m1 = 998244353, m2 = 1004535809;
     vector<int> a1, a2, b1, b2;
     for(auto x : a)
         a1.push_back(x % m1), a2.push_back(x % m2);
@@ -116,8 +116,8 @@ vector<long long> exact_multiply_chan(const vector<long long> &a, const vector<l
     auto c1 = ntt_chan<998244353, 3>::multiply(a1, b1);
     auto c2 = ntt_chan<1004535809, 3>::multiply(a2, b2);
 
-    long long inv = ntt_chan<1004535809, 3>::power(m1, m2 - 2);
-    vector<long long> c(c1.size());
+    int64_t inv = ntt_chan<1004535809, 3>::power(m1, m2 - 2);
+    vector<int64_t> c(c1.size());
     for(int i = 0; i < (int)c.size(); i ++)
         c[i] = c1[i] + m1 * ((c2[i] - c1[i] + m2) % m2 * inv % m2);
     return c;

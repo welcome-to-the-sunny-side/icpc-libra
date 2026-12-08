@@ -17,7 +17,7 @@ public:
     struct edge
     {
         int to;
-        long long c;
+        int64_t c;
     };
 
     int n;
@@ -27,7 +27,7 @@ public:
 
     dinic_chan(int n) : n(n), adj(n), lvl(n), ptr(n) {};
 
-    int add(int u, int v, long long c, long long rc = 0)
+    int add(int u, int v, int64_t c, int64_t rc = 0)
     {
         adj[u].push_back(e.size());
         e.push_back({v, c});
@@ -51,17 +51,17 @@ public:
         return lvl[t] != -1;
     }
 
-    long long dfs(int u, int t, long long f)
+    int64_t dfs(int u, int t, int64_t f)
     {
         if(u == t or f == 0)
             return f;
-        long long pushed = 0;
+        int64_t pushed = 0;
         for(int &i = ptr[u]; i < (int)adj[u].size(); i ++)
         {
             int id = adj[u][i], v = e[id].to;
             if(e[id].c <= 0 or lvl[v] != lvl[u] + 1)
                 continue;
-            long long d = dfs(v, t, min(f - pushed, e[id].c));
+            int64_t d = dfs(v, t, min(f - pushed, e[id].c));
             e[id].c -= d, e[id ^ 1].c += d, pushed += d;
             if(pushed == f)
                 break;
@@ -69,9 +69,9 @@ public:
         return pushed;
     }
 
-    long long max_flow(int s, int t)
+    int64_t max_flow(int s, int t)
     {
-        long long flow = 0;
+        int64_t flow = 0;
         while(bfs(s, t))
         {
             fill(ptr.begin(), ptr.end(), 0);
