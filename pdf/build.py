@@ -18,7 +18,6 @@ TEAM = "TEAM NAME"               # TODO
 
 # section title = file name with spaces, unless overridden here
 TITLES = {
-    "recursive_segment_tree_lazy": "segtree",
     "monoid": "segtree monoid",
     "monoid_tag": "segtree tag",
 }
