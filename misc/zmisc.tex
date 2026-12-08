@@ -4,10 +4,10 @@
 \m{Flows with demands} edge $u \to v$ must have flow in $[d, c]$
 \f \c{dinic\_chan g(n + 2)}, new source $s' = n$, new sink $t' = n + 1$
 \f for each edge ($u \to v$, $d$, $c$): \c{g.add(s', v, d)}, \c{g.add(u, t', d)}, \c{g.add(u, v, c - d)}
-\f \c{id = g.add(t, s, inf)}
+\f \c{tsid = g.add(t, s, inf)}
 \f a valid flow exists $\iff$ \c{g.max\_flow(s', t')} $= \sum d$
 \f flow on an original edge $= d\ +$ flow on its \c{add(u, v, c - d)} edge
-\f max or min valid flow: \c{f0 = g.e[id \^{} 1].c}, then \c{g.e[id].c = g.e[id \^{} 1].c = 0}
+\f max or min valid flow: \c{f0 = g.e[tsid \^{} 1].c}, then \c{g.e[tsid].c = g.e[tsid \^{} 1].c = 0}
 \f \quad max $=$ \c{f0 + g.max\_flow(s, t)}
 \f \quad min $=$ \c{f0 - g.max\_flow(t, s)}
 
