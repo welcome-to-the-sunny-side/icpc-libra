@@ -16,6 +16,13 @@ from nbstyle import NotebookStyle
 UNIVERSITY = "UNIVERSITY NAME"   # TODO
 TEAM = "TEAM NAME"               # TODO
 
+# section title = file name with spaces, unless overridden here
+TITLES = {
+    "recursive_segment_tree_lazy": "segtree",
+    "monoid": "segtree monoid",
+    "monoid_tag": "segtree tag",
+}
+
 root = pathlib.Path(__file__).resolve().parent.parent
 out = root / "pdf" / "out"
 out.mkdir(exist_ok=True)
@@ -55,7 +62,7 @@ total = 0
 for p in files:
     src = source(p).rstrip("\n")
     total += src.count("\n") + 1
-    title = str(p.relative_to(root).with_suffix("")).replace("_", r"\_")
+    title = TITLES.get(p.stem, p.stem.replace("_", " ")).replace("_", r"\_")
     lexer = BashLexer() if p.suffix == ".sh" else CppLexer()
     tex.append(r"\sect{" + title + "}\n" + highlight(src, lexer, fmt))
 tex.append(r"\end{document}")
