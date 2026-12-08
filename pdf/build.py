@@ -57,7 +57,9 @@ tex = [r"""\documentclass[12pt,a4paper,twocolumn]{article}
 \setmainfont{TeX Gyre TermesX}
 \setmonofont{TeX Gyre TermesX}
 \usepackage{fancyhdr,lastpage,xcolor}
-\usepackage{fvextra}
+\usepackage{fvextra,amsmath}
+\usepackage{unicode-math}
+\setmathfont{TeX Gyre Termes Math}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{""" + UNIVERSITY + " -- " + TEAM + r"""}
 \fancyhead[R]{Page \thepage\ of \pageref{LastPage}}
@@ -77,6 +79,10 @@ for p in files:
     title = TITLES.get(p.stem, p.stem.replace("_", " ")).replace("_", r"\_")
     lexer = BashLexer() if p.suffix == ".sh" else CppLexer()
     tex.append(r"\sect{" + title + "}\n" + highlight(src, lexer, fmt))
+misc = root / "misc" / "zmisc.tex"
+if misc.exists():   # typeset prose, always the last section
+    tex.append(r"\sect{zmisc}" + "\n" + r"{\sloppy\setlength{\parskip}{1.5pt}\setlength{\emergencystretch}{2em}\newcommand{\m}[1]{\par\textbf{#1.}\ }\renewcommand{\c}[1]{\texttt{#1}}"
+               + "\n" + misc.read_text() + r"\par}")
 tex.append(r"\end{document}")
 (out / f"{name}.tex").write_text("\n".join(tex))
 for _ in range(2):   # twice, for "Page x of N"

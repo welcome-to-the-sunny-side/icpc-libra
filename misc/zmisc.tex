@@ -1,0 +1,57 @@
+% misc section: typeset prose, included by pdf/build.py after the last code section
+% \m{label} starts an item; \c{code} is inline code
+
+\m{Lower bounds on flows} Edge $u \to v$ with bounds $[l, c]$: add $u \to v$ with cap $c - l$, $ex[v] \mathrel{+}= l$, $ex[u] \mathrel{-}= l$. New $S', T'$: $ex[v] > 0$: $S' \to v$ cap $ex[v]$; $ex[v] < 0$: $v \to T'$ cap $-ex[v]$. For an $s$--$t$ flow add $t \to s$ cap $\infty$ (a circulation needs no such edge). Feasible $\iff$ maxflow$(S', T') = \sum_{ex[v] > 0} ex[v]$; flow on an edge $= l\ +$ flow on its reduced edge. Max $s$--$t$ flow: $f_0 =$ flow on $t \to s$, delete that edge, run maxflow$(s, t)$ on the residual, answer $f_0 + extra$. Min $s$--$t$ flow: delete it, run maxflow$(t, s)$, answer $f_0 - extra$. With costs: same network with mcmf, add the constant $\sum l \cdot w$.
+
+\m{Bipartite} (K\"onig) min vertex cover $=$ max matching $= M$. Max independent set $= n - M$. Min edge cover $= n - M$ (no isolated nodes). DAG, min number of paths covering all nodes: node disjoint $= n - M$ on (out copy $u$) -- (in copy $v$) for each edge $u \to v$; paths may share nodes: same on the transitive closure. (Dilworth) max antichain $=$ min chain cover. (Hall) a matching saturating $L$ exists $\iff |N(S)| \ge |S|$ for all $S \subseteq L$.
+
+\m{Assignment} $n$ rows, $m$ columns, cost $a[i][j]$, one cell per row, distinct columns: $s \to$ row (cap 1, cost 0), row $\to$ column (1, $a[i][j]$), column $\to t$ (1, 0), mcmf. Maximise: negate and pass \c{neg = true}. Fine up to $n \approx 300$--$500$.
+
+\m{Closure / project selection} Pick a set of nodes of max total weight where picking $u$ forces picking $v$: $s \to u$ cap $w_u$ if $w_u > 0$, $u \to t$ cap $-w_u$ if $w_u < 0$, $u \to v$ cap $\infty$. Answer $= \sum_{w_u > 0} w_u - $ mincut; picked $=$ the $s$ side.
+
+\m{Hashing} Sequence: $\sum a_i P^i$. Multiset: $\sum cnt_v P^v$, or the sum of a random 64 bit value per element. Set: XOR of a random 64 bit value per element. Work mod $2^{61} - 1$ (multiply in \c{\_\_int128}) with a RANDOM base. NEVER natural overflow mod $2^{64}$ with a polynomial hash. Substring $[l, r]$: $(pre_{r+1} - pre_l) \cdot P^{-l}$, or compare $(pre_{r+1} - pre_l) \cdot P^{n - l}$.
+
+\m{Primes} $998244353 = 119 \cdot 2^{23} + 1$ ($g = 3$), $1004535809$ ($g = 3$), $469762049$ ($g = 3$), $167772161$ ($g = 3$), $10^9 + 7$, $10^9 + 9$, $406492001$, $2^{61} - 1$, $10^{18} + 3$, $10^{18} + 9$.
+
+\m{Mod} $p$ prime: $a^{-1} = a^{p - 2}$. Any $m$ with $\gcd(a, m) = 1$: $x$ from \c{ext\_gcd\_chan(a, m)}. All inverses: $inv[1] = 1$, $inv[i] = -\lfloor p / i \rfloor \cdot inv[p \bmod i]$. Factorials: $ifac[n] = fac[n]^{-1}$, then $ifac[i - 1] = ifac[i] \cdot i$ (size the arrays $n + 1$). Huge exponent, any $m$: $a^b \equiv a^{(b \bmod \varphi(m)) + \varphi(m)}$ when $b \ge \varphi(m)$. Product of all but one element: prefix and suffix products, NOT division (zeros).
+
+\m{$ax + by = c$} Solvable $\iff g = \gcd(a, b) \mid c$. With $a x_0 + b y_0 = g$: $x = x_0 \frac{c}{g} + k \frac{b}{g}$, $y = y_0 \frac{c}{g} - k \frac{a}{g}$. $ax \equiv b \pmod n$: the same with $ax + ny = b$, there are $\gcd(a, n)$ solutions mod $n$.
+
+\m{Discrete log} $a^x \equiv b \pmod m$, $\gcd(a, m) = 1$: $n = \lceil \sqrt m \rceil$, store $b \cdot a^j$ for $0 \le j < n$ in a hash map (keep the largest $j$), then the first $i \in [1, n]$ with $a^{in}$ in the map gives the min $x \ge 1$: $x = in - j$. $O(\sqrt m)$.
+
+\m{Number theory} $\varphi(p^k) = p^k - p^{k-1}$; $\varphi(ab) = \varphi(a) \varphi(b) \frac{d}{\varphi(d)}$, $d = \gcd(a, b)$; $\sum_{d \mid n} \varphi(d) = n$; $\sum_{d \mid n} \mu(d) = [n = 1]$; $g(n) = \sum_{d \mid n} f(d) \iff f(n) = \sum_{d \mid n} \mu(d)\, g(n / d)$. $\gcd(F_n, F_m) = F_{\gcd(n, m)}$. A prime exists in $(n, 2n]$. Max number of divisors: $\le 10^6$: 240, $\le 10^9$: 1344, $\le 10^{12}$: 6720, $\le 10^{18}$: 103680.
+
+\m{Binomials} $\sum_k \binom{n}{k} \binom{m}{r - k} = \binom{n + m}{r}$. $\sum_{x = 0}^{c} \binom{a + x}{a} \binom{b + c - x}{b} = \binom{a + b + c + 1}{a + b + 1}$ ($b = 0$: hockey stick $\sum_{x = 0}^{c} \binom{a + x}{a} = \binom{a + c + 1}{a + 1}$). $\sum_k \binom{n}{k}^2 = \binom{2n}{n}$. $\sum_k k \binom{n}{k} = n 2^{n - 1}$. $\sum_k \binom{n - k}{k} = F_{n + 1}$. $n$ identical things to $p$ people: $\binom{n + p - 1}{p - 1}$. Catalan: $C_n = \frac{1}{n + 1} \binom{2n}{n} = \sum_{k = 0}^{n - 1} C_k C_{n - 1 - k}$; $1, 1, 2, 5, 14, 42, 132$.
+
+\m{Trees} Labelled trees on $n$ nodes: $n^{n - 2}$. $\sum_T \prod_i x_i^{\deg i} = (\prod x_i)(\sum x_i)^{n - 2}$. Ways to join components of sizes $s_1..s_k$ into a tree: $n^{k - 2} \prod s_i$. Forests on $n$ labelled nodes where $k$ GIVEN nodes are the roots of the $k$ trees: $k\, n^{n - k - 1}$.
+
+\m{Monge} $c(a, c) + c(b, d) \le c(a, d) + c(b, c)$ for all $a \le b \le c \le d$ (enough to check $c(i, j) + c(i + 1, j + 1) \le c(i, j + 1) + c(i + 1, j)$). Invalid pairs must be $\infty$ in a way that keeps it. Then: \textbf{(1)} $dp_i[j] = \min_{k < j} dp_{i - 1}[k] + c(k, j)$ has $opt[j] \le opt[j + 1]$: divide and conquer, solve(l, r, optl, optr) computes the middle by brute force over $[optl, optr]$, $O(n \log n)$ per layer. \textbf{(2)} (Knuth) $dp[i][j] = \min_{i \le k < j} dp[i][k] + dp[k + 1][j] + c(i, j)$, also needs $c(b, c) \le c(a, d)$: $opt[i][j - 1] \le opt[i][j] \le opt[i + 1][j]$, loop by increasing length, $O(n^2)$.
+
+\m{Aliens} $f(k) =$ best cost using exactly $k$ things, convex in $k$ (min version). For a penalty $\lambda$ minimise cost $+ \lambda \cdot$ count without the limit, keeping (value, count) and breaking ties towards the smaller count. Count is non increasing in $\lambda$. Binary search the smallest $\lambda$ with count $\le k$; answer $= value(\lambda) - \lambda k$ (use $k$, NOT the count found). Integer costs: integer $\lambda$ is enough.
+
+\m{Subsets} Submasks of $m$, 0 not visited, $O(3^n)$ over all $m$:
+\begin{Verbatim}[fontsize=\fontsize{12pt}{12.6pt}\selectfont]
+for(int s = m; s; s = (s - 1) & m)
+\end{Verbatim}
+Sum over submasks, $O(n 2^n)$ (supermasks: flip the condition; inverse: \c{-=}):
+\begin{Verbatim}[fontsize=\fontsize{12pt}{12.6pt}\selectfont]
+for(int i = 0; i < n; i ++)
+  for(int m = 0; m < (1 << n); m ++)
+    if(m >> i & 1) f[m] += f[m ^ (1 << i)];
+\end{Verbatim}
+
+\m{Knapsack} Values summing to $N$: at most $O(\sqrt N)$ distinct. Split (value $w$, count $c$) into $w, 2w, 4w, \ldots$ and a remainder: $O(\sqrt N)$ items in total, then bitset subset sum in $O(N \sqrt N / 64)$. Variable size bitset: \c{template<int len = 1> void solve(int n)} that calls \c{solve<min(len * 2, MAXLEN)>(n)} when $n > len$.
+
+\m{Persistent segtree} Nodes in arrays (\c{lc, rc, val}), node 0 is the empty tree. A point update copies the path: $\lceil \log_2 n \rceil + 1$ new nodes, returns the new root, \c{root[version]}. K-th smallest in $[l, r]$: version $i$ = the first $i$ elements counted by value; walk \c{root[r + 1]} and \c{root[l]} together using the difference of counts. Reserve $n \cdot 20$ nodes and more.
+
+\m{Insert only into a static structure} Keep one structure per set bit of the element count and rebuild by merging equal sizes (as in binary addition); a query combines $O(\log n)$ answers. Total build cost gets one extra $\log$.
+
+\m{Shortest paths} Bellman--Ford: $n - 1$ rounds over all edges (skip $d[u] = \infty$), stop early if a round changes nothing; a change in round $n$ means a negative cycle is reachable. Floyd: \c{k} is the OUTER loop, guard against $\infty + $ negative.
+
+\m{Ternary search} Integers: while $r - l \ge 3$ take $m_1 = l + (r - l) / 3$, $m_2 = r - (r - l) / 3$ and drop a third; then check $[l, r]$ by hand. Needs STRICT unimodality (a plateau away from the optimum breaks it). Doubles: a fixed 100--200 iterations, not an eps.
+
+\m{C++} \c{\_\_builtin\_clzll, ctzll, popcountll} for 64 bit (the versions without \c{ll} silently truncate; clz and ctz of 0 are undefined). \c{bitset<N>}: \c{set, reset, flip, test, count, any, none, \_Find\_first(), \_Find\_next(i)}, shifts and bit operations in $N / 64$. \c{multiset.count(x)} is $O(\log n + \text{occurrences})$. \c{\_\_int128} has no I/O: print digit by digit. \c{powl, logl, expl} are about $18\times$ slower than the \c{double} versions. Reading doubles with \c{cin} is slow ($3 \cdot 10^6$ numbers: 0.63 s; read a string and parse the digits by hand: 0.12 s).
+
+\m{Counting states} $a + b + c \le N \Rightarrow abc \le (N / 3)^3$ ($N = 1500$: $1.25 \cdot 10^8$). $a + b \le N \Rightarrow ab \le N^2 / 4$.
+
+\m{Random facts} A random permutation has $H_n \approx \ln n$ prefix maxima in expectation. (Erd\H{o}s--Szekeres) $(r - 1)(s - 1) + 1$ distinct numbers contain an increasing subsequence of length $r$ or a decreasing one of length $s$. (Erd\H{o}s--Ginzburg--Ziv) any $2n - 1$ integers contain $n$ whose sum is divisible by $n$.
