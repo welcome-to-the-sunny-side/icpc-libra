@@ -2,7 +2,7 @@
     tc: is_prime O(7 log(n)), factorize O(n^(1/4)) expected
     info:
         * miller rabin (deterministic for all 64 bit n) + pollard rho
-        * factorize_chan(n) returns {prime, exponent} pairs, primes increasing ({} for n = 1), same format as sieve_chan
+        * factorize_chan(n) returns the prime factors of n sorted, with multiplicity ({} for n = 1)
     warning:
         * n < 2^62 for factorize_chan (sums of two residues must not overflow)
 */
@@ -68,30 +68,15 @@ uint64_t rho_chan(uint64_t n)
             return d;
     }
 }
-vector<array<uint64_t, 2>> factorize_chan(uint64_t n)
+vector<uint64_t> factorize_chan(uint64_t n)
 {
-    vector<uint64_t> ps;
-    auto rec = [&](uint64_t x, auto &&rec) -> void
-    {
-        if(x == 1)
-            return;
-        if(is_prime_chan(x))
-        {
-            ps.push_back(x);
-            return;
-        }
-        uint64_t d = rho_chan(x);
-        rec(d, rec), rec(x / d, rec);
-    };
-    rec(n, rec);
-    sort(ps.begin(), ps.end());
-
-    vector<array<uint64_t, 2>> f;
-    for(auto p : ps)
-    {
-        if(f.empty() or f.back()[0] != p)
-            f.push_back({p, 0});
-        f.back()[1] ++;
-    }
-    return f;
+    if(n == 1)
+        return {};
+    if(is_prime_chan(n))
+        return {n};
+    uint64_t d = rho_chan(n);
+    auto a = factorize_chan(d), b = factorize_chan(n / d);
+    a.insert(a.end(), b.begin(), b.end());
+    sort(a.begin(), a.end());
+    return a;
 }
