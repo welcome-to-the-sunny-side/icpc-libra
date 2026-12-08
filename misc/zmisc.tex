@@ -83,6 +83,7 @@
 \f $\sum_k \binom{n}{k} \binom{m}{k} = \binom{n + m}{n}$
 \f $\sum_{x = 0}^{c} \binom{a + x}{a} \binom{b + c - x}{b} = \binom{a + b + c + 1}{a + b + 1}$
 \f $\sum_{x = 0}^{c} \binom{a + x}{a} = \binom{a + c + 1}{a + 1}$ \ (hockey stick)
+\f $\sum_k \binom{n}{k} = 2^n$
 \f $\sum_k \binom{n}{k}^2 = \binom{2n}{n}$, \quad $\sum_k k \binom{n}{k} = n\, 2^{n - 1}$
 \f $\sum_k \binom{n - k}{k} = F_{n + 1}$
 \f $n$ identical things to $p$ people: $\binom{n + p - 1}{p - 1}$
@@ -126,7 +127,7 @@ for(int i = 0; i < n; i ++)
 \m{Knapsack} values summing to $N$: at most $O(\sqrt N)$ distinct
 \f split (value $w$, count $c$) into $w, 2w, 4w, \ldots$ and a remainder: $O(\sqrt N)$ items in total
 \f then bitset subset sum, $O(N \sqrt N / 64)$
-\f variable size bitset: \c{template<int len = 1> void solve(int n)} calling \c{solve<min(len * 2, MAXLEN)>(n)} when $n > len$
+\f example: (value $w$, count 12) becomes $w, 2w, 4w, 5w$
 
 \m{Persistent segtree} nodes in arrays (\c{lc, rc, val}), node 0 is the empty tree
 \f a point update copies the path: $\lceil \log_2 n \rceil + 1$ new nodes, returns the new root
@@ -137,25 +138,67 @@ for(int i = 0; i < n; i ++)
 \f one structure per set bit of the element count, merge equal sizes (as in binary addition)
 \f a query combines $O(\log n)$ answers, \ total build cost gets one extra $\log$
 
-\m{Shortest paths}
-\f Bellman--Ford: $n - 1$ rounds over all edges (skip $d[u] = \infty$), stop early if nothing changes
-\f \quad a change in round $n$ means a negative cycle is reachable
-\f Floyd: \c{k} is the OUTER loop, guard against $\infty\ +$ negative
+\m{Bellman--Ford} shortest paths from $s$ with negative weights, $O(nm)$
+\begin{Verbatim}[fontsize=\fontsize{12pt}{12.6pt}\selectfont]
+vector<int64_t> d(n, INF); d[s] = 0;
+for(int i = 0; i < n - 1; i ++)
+  for(auto [a, b, w] : edges)
+    if(d[a] < INF) d[b] = min(d[b], d[a] + w);
+\end{Verbatim}
+\f can stop as soon as a round changes nothing
+\f negative cycle reachable from $s$ $\iff$ one more round (round $n$) still changes something
 
-\m{Ternary search}
-\f integers: while $r - l \ge 3$: \ $m_1 = l + (r - l) / 3$, \ $m_2 = r - (r - l) / 3$, drop a third
-\f \quad then check $[l, r]$ by hand
-\f needs STRICT unimodality (a plateau away from the optimum breaks it)
-\f doubles: a fixed 100--200 iterations, not an eps
+\m{Floyd--Warshall} all pairs shortest paths with negative weights, $O(n^3)$, \c{k} must be the OUTER loop
+\begin{Verbatim}[fontsize=\fontsize{12pt}{12.6pt}\selectfont]
+for(int k = 0; k < n; k ++)
+  for(int i = 0; i < n; i ++)
+    for(int j = 0; j < n; j ++)
+      if(d[i][k] < INF and d[k][j] < INF)
+        d[i][j] = min(d[i][j], d[i][k] + d[k][j]);
+\end{Verbatim}
 
-\m{C++}
-\f \c{\_\_builtin\_clzll, ctzll, popcountll} for 64 bit (without \c{ll}: silently truncates)
+\m{Ternary search} max of a function that strictly increases then strictly decreases (a flat part away from the top breaks it)
+\f doubles, run a fixed 100 to 200 iterations instead of an eps:
+\begin{Verbatim}[fontsize=\fontsize{12pt}{12.6pt}\selectfont]
+double m1 = l + (r - l) / 3, m2 = r - (r - l) / 3;
+if(f(m1) < f(m2)) l = m1; else r = m2;
+\end{Verbatim}
+\f integers: the same two lines while $r - l \ge 3$, then try every value in $[l, r]$
+
+\m{Bit builtins} for 64 bit use the \c{ll} versions, the plain ones silently truncate
+\f \c{\_\_builtin\_clzll(x)}: number of zero bits at the top (most significant end) of $x$, so highest set bit $= 63\ -$ \c{clzll(x)}
+\f \c{\_\_builtin\_ctzll(x)}: number of zero bits at the bottom (least significant end), so lowest set bit $=$ \c{ctzll(x)}
+\f \c{\_\_builtin\_popcountll(x)}: number of one bits
+\f \c{\_\_builtin\_parityll(x)}: number of one bits mod 2
 \f clz and ctz of 0 are undefined
-\f \c{bitset<N>}: \c{set, reset, flip, test, count, any, none, \_Find\_first(), \_Find\_next(i)}
-\f \c{multiset.count(x)} is $O(\log n\ +$ occurrences$)$
-\f \c{\_\_int128} has no I/O: print digit by digit
-\f \c{powl, logl, expl} are about $18\times$ slower than the \c{double} versions
-\f \c{cin >> double} is slow ($3 \cdot 10^6$ numbers: 0.63 s), \ string + parsing digits by hand: 0.12 s
+
+\m{Bitset} \c{bitset<1000> b}, the size must be a compile time constant, all operations cost $N / 64$
+\f \c{b.set(i)}, \c{b.reset(i)}, \c{b.flip(i)}: make bit $i$ one, zero, flipped \ (no argument: all bits)
+\f \c{b.test(i)} or \c{b[i]}: value of bit $i$
+\f \c{b.count()}: number of one bits, \ \c{b.any()}, \c{b.none()}
+\f \c{b.\_Find\_first()}: position of the lowest one bit, \ \c{b.\_Find\_next(i)}: lowest one bit strictly after $i$ \ (both return the size if there is none)
+\f \c{\&}, \c{|}, \c{\^{}}, \c{\~{}}, \c{<<}, \c{>>} work on whole bitsets, \ \c{b.to\_string()}
+\f size only known at run time: \c{template<int len = 1> void solve(int n)}, which calls \c{solve<min(len * 2, MAXLEN)>(n)} and returns when $n > len$, otherwise uses \c{bitset<len>}
+
+\m{\_\_int128} holds up to about $1.7 \cdot 10^{38}$, no \c{cin} or \c{cout}
+\begin{Verbatim}[fontsize=\fontsize{12pt}{12.6pt}\selectfont]
+void print(__int128 x) {
+  if(x < 0) cout << '-', x = -x;
+  string s;
+  do s += char('0' + x % 10), x /= 10; while(x > 0);
+  reverse(s.begin(), s.end()); cout << s;
+}
+__int128 read() {
+  string s; cin >> s; __int128 x = 0;
+  for(char c : s) if(c != '-') x = x * 10 + (c - '0');
+  return s[0] == '-' ? -x : x;
+}
+\end{Verbatim}
+
+\m{Slow things}
+\f \c{multiset.count(x)} is $O(\log n\ +$ number of copies of $x)$
+\f \c{powl, logl, expl} are about $18\times$ slower than \c{pow, log, exp} on \c{double}
+\f \c{cin >> double} is slow: $3 \cdot 10^6$ numbers take 0.63 s, reading a string and parsing the digits by hand takes 0.12 s
 \f \quad fixed number of decimals: parse to an integer, divide once
 
 \m{Counting states}
