@@ -4,15 +4,12 @@ class xor_basis_chan
     /*
         tc: O(d) per operation
         info:
-            * T unsigned, d = number of bits
-            * REDUCED : basis[i] is 0 or has msb i,
-              and bit i is on in no other basis vector
-            * sz = basis size, span has 2^sz values
-            * insert(x) : true iff x was not in the span
-            * x in span iff
-              find_by_order(order_of_element(x)) == x
-            * min of (x ^ span) : for i from high to low,
-              if bit i of x is on, x ^= basis[i]
+            * use an unsigned type for T, d is the number of bits
+            * REDUCED msb basis : basis[i] is 0 or has msb i, and no other basis vector has bit i on
+            * sz is the size of the basis, the span has 2^sz distinct values
+            * insert(x) returns true iff x was not already in the span
+            * x is in the span iff find_by_order(order_of_element(x)) == x
+            * minimum of (x ^ span) : xor x with every basis[i] such that bit i of x is on
     */
 public:
     int d, sz;
@@ -38,7 +35,7 @@ public:
         return true;
     }
 
-    // number of span elements < x (any x)
+    // the number of span elements strictly smaller than x (x need not be in the span)
     T order_of_element(T x)
     {
         T cnt = 0, val = 0;
@@ -62,7 +59,7 @@ public:
         return cnt;
     }
 
-    // idx-th smallest span element (0 indexed)
+    // span element with exactly idx span elements smaller than it, idx < 2^sz
     T find_by_order(T idx)
     {
         T val = 0;

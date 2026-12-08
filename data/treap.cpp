@@ -4,16 +4,13 @@ class treap_chan
     /*
         tc: O(log(n)) expected per operation
         info:
-            * implicit treap : sequence by position
-            * 0 indexed, ranges inclusive [l, r]
-            * info / tag like for segtree
-            * info() must be the identity
-            * tags get apply_to(x, 0, len - 1) :
-              only the LENGTH is right!
-            * node 0 is null, root = main sequence
-            * split / merge are public (treap ids)
+            * implicit treap : a sequence indexed by position (0 indexed, ranges are inclusive [l, r])
+            * info / tag like for segtree, info() must be the identity
+            * tags are applied as apply_to(x, 0, len - 1) (only the LENGTH of the range is right!)
+            * node 0 is null, nodes live in t, root is the main sequence
+            * split / merge are public : cut a range out into its own treap id and merge it back anywhere
         warning:
-            * reverse needs a COMMUTATIVE unite
+            * reverse is only correct if unite is COMMUTATIVE (else keep a second, right to left aggregate and swap the two in flip)
     */
 public:
     struct node
@@ -116,7 +113,7 @@ public:
         return b;
     }
 
-    // cuts [l, r] out, calls op(id), puts it back
+    // cuts [l, r] out of root, calls op(id of that treap), puts it back
     template<typename O>
     void process(int l, int r, O op)
     {
@@ -131,7 +128,7 @@ public:
     {
         return t[root].sz;
     }
-    // x becomes the element at position p
+    // x becomes the element at position p (old elements at >= p shift right)
     void insert(int p, const info &x)
     {
         int a, b;

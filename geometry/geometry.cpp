@@ -1,21 +1,17 @@
 /*
     info:
-        * INTEGER geometry only, all exact
-        * cross_chan(a, b, c) > 0 : c left of a -> b
-          = 0 : collinear, < 0 : right
-        * convex_hull_chan : counter clockwise,
-          starts at lowest of the leftmost points,
-          no collinear points (<= 0 to < 0 keeps them)
-        * area2_chan : TWICE the signed area (> 0 iff ccw)
-        * intersect_chan : closed segments ab, cd touch
-        * in_polygon_chan : 0 out, 1 boundary, 2 in
-          (any simple polygon, O(n))
-        * polar_less_chan : sort by angle in [0, 2pi)
-          (no (0, 0) points)
-        * lattice points on ab : gcd(|dx|, |dy|) + 1
-        * pick : area = inside + boundary / 2 - 1
+        * INTEGER geometry only, everything is exact
+        * cross_chan(a, b, c) > 0 : c to left of a -> b; = 0 : collinear; < 0 : right
+        * convex_hull_chan : hull in counter clockwise order, starting at the lowest of the leftmost points, no collinear points
+          (change <= 0 to < 0 to keep collinear points, then duplicates must be removed first, which it already does)
+        * area2_chan : TWICE the signed area (positive iff counter clockwise)
+        * intersect_chan : do the closed segments ab and cd share at least one point
+        * in_polygon_chan : 0 = outside, 1 = on the boundary, 2 = strictly inside, any simple polygon, either orientation, O(n)
+        * polar_less_chan : comparator for sorting directions by angle in [0, 2 * pi), neither point may be (0, 0)
+        * lattice points on segment ab (inclusive) : gcd(|dx|, |dy|) + 1
+        * pick : area = inside + boundary / 2 - 1 (lattice polygon)
     warning:
-        * |coordinates| <= 1e9
+        * |coordinates| <= 1e9, or the cross products overflow
 */
 struct point_chan
 {

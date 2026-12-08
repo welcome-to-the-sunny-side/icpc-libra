@@ -1,15 +1,14 @@
 class cht_chan
 {
     /*
-        tc: O(log(n)) per add (amortized) and query
+        tc: O(log(n)) amortized per add, O(log(n)) per query
         info:
-            * add lines a * x + b in ANY order
-            * query MAX of a * x + b at any x
-            * min : add(-a, -b), negate the answer
-            * exact, no doubles
+            * dynamic upper hull : add lines a * x + b in ANY order, query MAX of a * x + b at any x
+            * for min : add(-a, -b) and negate the answer
+            * p = last x (inclusive) at which this line is the best one
         warning:
             * query on an empty hull is undefined
-            * a * x + b must fit in int64_t
+            * a * x + b and differences of b must fit in int64_t
     */
 public:
     struct line
@@ -32,6 +31,7 @@ public:
     {
         return a / b - ((a ^ b) < 0 and a % b);
     }
+    // sets x->p, returns true if y is never the best once x is there
     bool isect(multiset<line, less<>>::iterator x, multiset<line, less<>>::iterator y)
     {
         if(y == hull.end())
