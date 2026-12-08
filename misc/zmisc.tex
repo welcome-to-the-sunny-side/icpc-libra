@@ -12,14 +12,15 @@
 \f \quad min $=$ \c{f0 - g.max\_flow(t, s)}
 \f handle mcmf similarly
 
-\m{Bipartite} $M$ = max matching
-\f min vertex cover $= M$ (K\"onig)
-\f max independent set $= n - M$
-\f min edge cover $= n - M$ (no isolated nodes)
-\f a matching saturating $L$ exists $\iff |N(S)| \ge |S|$ for all $S \subseteq L$ (Hall)
+\m{Bipartite} let $M$ = a max matching, $n$ = number of nodes (both sides)
+\f size of a min vertex cover $= |M|$ (K\"onig)
+\f size of a max independent set $= n - |M|$
+\f size of a min edge cover $= n - |M|$ (needs no isolated nodes)
+\f a matching covering all of $L$ exists $\iff |N(S)| \ge |S|$ for every $S \subseteq L$ (Hall)
 
-\m{DAG path cover} min number of paths covering all nodes
-\f node disjoint: $n - M$ on the graph (out copy of $u$) -- (in copy of $v$) for each edge $u \to v$
+\m{DAG path cover} min number of paths covering all $n$ nodes
+\f build a bipartite graph: left copy and right copy of every node, edge (left $u$, right $v$) for each edge $u \to v$; let $M$ = a max matching in it
+\f node disjoint paths: $n - |M|$
 \f paths may share nodes: the same on the transitive closure
 \f max antichain $=$ min chain cover (Dilworth)
 
