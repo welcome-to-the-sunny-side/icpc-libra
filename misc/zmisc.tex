@@ -25,6 +25,7 @@
 \m{Assignment} $n$ rows, $m$ columns, cost $a[i][j]$, one cell per row, distinct columns
 \f $s \to$ row (cap 1, cost 0), \ row $\to$ column (1, $a[i][j]$), \ column $\to t$ (1, 0), \ mcmf
 \f maximise: negate and pass \c{neg = true}
+\f \quad or use cost $C - a[i][j]$ with $C \ge \max a$: answer $= nC\ -$ result
 \f fine up to $n \approx 300$--$500$
 
 \m{Closure} max weight set of nodes where picking $u$ forces picking $v$
@@ -46,6 +47,7 @@
 
 \m{Mod}
 \f $p$ prime: $a^{-1} = a^{p - 2}$
+\f power: \c{for(; b; b >>= 1, a = a * a \% m) if(b \& 1) r = r * a \% m;}
 \f any $m$ with $\gcd(a, m) = 1$: $x$ from \c{ext\_gcd\_chan(a, m)}
 \f all inverses: $inv[1] = 1$, \ $inv[i] = -\lfloor p / i \rfloor \cdot inv[p \bmod i]$
 \f factorials: $ifac[n] = fac[n]^{-1}$, then $ifac[i - 1] = ifac[i] \cdot i$ \ (arrays of size $n + 1$)
@@ -84,10 +86,12 @@
 \f $\sum_T \prod_i x_i^{\deg i} = (\prod x_i)(\sum x_i)^{n - 2}$
 \f ways to join components of sizes $s_1..s_k$ into a tree: $n^{k - 2} \prod s_i$
 \f forests on $n$ labelled nodes where $k$ GIVEN nodes are the roots of the $k$ trees: $k\, n^{n - k - 1}$
+\f rooted forests on $n$ labelled nodes with $r$ trees (roots not given): $\binom{n}{r}\, r\, n^{n - r - 1}$
 
 \m{Monge} $c(a, c) + c(b, d) \le c(a, d) + c(b, c)$ for all $a \le b \le c \le d$
 \f enough to check: \ $c(i, j) + c(i + 1, j + 1) \le c(i, j + 1) + c(i + 1, j)$
 \f invalid pairs must be $\infty$ in a way that keeps the inequality
+\f max version: flip the inequality (and use $-\infty$)
 \f \textbf{d\&c:} \ $dp_i[j] = \min_{k < j} dp_{i - 1}[k] + c(k, j)$ has $opt[j] \le opt[j + 1]$
 \f \quad solve(l, r, optl, optr): brute force the middle over $[optl, optr]$, \ $O(n \log n)$ per layer
 \f \textbf{Knuth:} \ $dp[i][j] = \min_{i \le k < j} dp[i][k] + dp[k + 1][j] + c(i, j)$
@@ -145,6 +149,7 @@ for(int i = 0; i < n; i ++)
 \f \c{\_\_int128} has no I/O: print digit by digit
 \f \c{powl, logl, expl} are about $18\times$ slower than the \c{double} versions
 \f \c{cin >> double} is slow ($3 \cdot 10^6$ numbers: 0.63 s); \ string + parsing digits by hand: 0.12 s
+\f \quad fixed number of decimals: parse to an integer, divide once
 
 \m{Counting states}
 \f $a + b + c \le N \Rightarrow abc \le (N / 3)^3$ \ ($N = 1500$: $1.25 \cdot 10^8$)
