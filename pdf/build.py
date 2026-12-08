@@ -43,10 +43,15 @@ def dedent_comments(src):
         out.append(line)
     return "\n".join(out) + "\n"
 
+def breakable(src):
+    # a run of 40+ characters with no space cannot wrap and prints over the next column:
+    # give it a space after each :: (still valid C++)
+    return "\n".join(" ".join(w.replace("::", ":: ") if len(w) >= 40 else w for w in line.split(" ")) for line in src.split("\n"))
+
 def source(p):
     if compact and p.suffix == ".cpp":
-        return dedent_comments(subprocess.run(["clang-format", f"--style=file:{root / 'pdf' / 'compact.clang-format'}", str(p)],
-                              capture_output=True, text=True, check=True).stdout)
+        return breakable(dedent_comments(subprocess.run(["clang-format", f"--style=file:{root / 'pdf' / 'compact.clang-format'}", str(p)],
+                              capture_output=True, text=True, check=True).stdout))
     return p.read_text()
 
 fmt = LatexFormatter(style=NotebookStyle, verboptions=r"breaklines,breakindent=1em,breaksymbolleft={},fontsize=\fontsize{12pt}{12.6pt}\selectfont")
