@@ -30,10 +30,22 @@ name = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else ("noteb
 
 files = sorted(p for p in root.rglob("*") if p.suffix in (".cpp", ".sh") and "pdf" not in p.relative_to(root).parts)
 
+def dedent_comments(src):
+    # inside /* */ blocks, one space per indent level: comment lines then wrap far less
+    out, inside = [], False
+    for line in src.splitlines():
+        body = line.strip()
+        if inside or body.startswith("/*"):
+            depth = (len(line) - len(line.lstrip(" "))) // 2
+            line = " " * max(0, depth - 1) + body if not body.startswith(("/*", "*/")) else " " + body
+            inside = "*/" not in body
+        out.append(line)
+    return "\n".join(out) + "\n"
+
 def source(p):
     if compact and p.suffix == ".cpp":
-        return subprocess.run(["clang-format", f"--style=file:{root / 'pdf' / 'compact.clang-format'}", str(p)],
-                              capture_output=True, text=True, check=True).stdout
+        return dedent_comments(subprocess.run(["clang-format", f"--style=file:{root / 'pdf' / 'compact.clang-format'}", str(p)],
+                              capture_output=True, text=True, check=True).stdout)
     return p.read_text()
 
 fmt = LatexFormatter(style=NotebookStyle, verboptions=r"breaklines,breakindent=1em,breaksymbolleft={},fontsize=\fontsize{12pt}{12.6pt}\selectfont")
