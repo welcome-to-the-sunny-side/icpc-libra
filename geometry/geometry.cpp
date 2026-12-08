@@ -3,7 +3,7 @@
         * INTEGER geometry only, everything is exact
         * cross_chan(a, b, c) > 0 : c to left of a -> b; = 0 : collinear; < 0 : right
         * convex_hull_chan : hull in counter clockwise order, starting at the lowest of the leftmost points, no collinear points
-          (change <= 0 to < 0 to keep collinear points, then duplicates must be removed first, which it already does)
+          (<= 0 to < 0 keeps collinear points, breaks if ALL points are collinear)
         * area2_chan : TWICE the signed area (positive iff counter clockwise)
         * intersect_chan : do the closed segments ab and cd share at least one point
         * in_polygon_chan : 0 = outside, 1 = on the boundary, 2 = strictly inside, any simple polygon, either orientation, O(n)
