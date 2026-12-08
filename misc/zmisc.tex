@@ -67,6 +67,9 @@
 \f the first $i \in [1, n]$ with $a^{in}$ in the map gives the min $x \ge 1$: \ $x = in - j$
 
 \m{Number theory}
+\f $\varphi(n)$ = number of $x \in [1, n]$ with $\gcd(x, n) = 1$
+\f $\mu(n)$ = 0 if a square of a prime divides $n$, otherwise $(-1)^k$ where $k$ = number of primes dividing $n$ \ ($\mu(1) = 1$)
+\f both are in \c{sieve\_chan} as \c{phi} and \c{mu}
 \f $\varphi(p^k) = p^k - p^{k-1}$
 \f $\varphi(ab) = \varphi(a)\, \varphi(b) \cdot d / \varphi(d)$, \ $d = \gcd(a, b)$
 \f $\sum_{d \mid n} \varphi(d) = n$, \quad $\sum_{d \mid n} \mu(d) = [n = 1]$
