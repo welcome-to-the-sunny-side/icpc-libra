@@ -120,11 +120,6 @@ for(int i = 0; i < n; i ++)
     if(m >> i & 1) f[m] += f[m ^ (1 << i)];
 \end{Verbatim}
 
-\m{Knapsack} values summing to $N$: at most $O(\sqrt N)$ distinct
-\f split (value $w$, count $c$) into $w, 2w, 4w, \ldots$ and a remainder: $O(\sqrt N)$ items in total
-\f then bitset subset sum, $O(N \sqrt N / 64)$
-\f example: (value $w$, count 12) becomes $w, 2w, 4w, 5w$
-
 \m{Persistent segtree} nodes in arrays (\c{lc, rc, val}), node 0 is the empty tree
 \f a point update copies the path: $\lceil \log_2 n \rceil + 1$ new nodes, returns the new root
 \f k-th smallest in $[l, r]$: version $i$ = the first $i$ elements counted by value
@@ -162,6 +157,10 @@ if(f(m1) < f(m2)) l = m1; else r = m2;
 \f \c{\_\_builtin\_ctzll(x)}: number of zero bits at the bottom (least significant end), so lowest set bit $=$ \c{ctzll(x)}
 \f \c{\_\_builtin\_popcountll(x)}: number of one bits
 \f clz and ctz of 0 are undefined
+
+\m{Gray code} $g(i) = i \oplus \lfloor i / 2 \rfloor$ for $0 \le i < 2^k$ lists all $k$-bit masks, neighbours differ in one bit (also last and first)
+\f going from $g(i - 1)$ to $g(i)$ flips bit \c{ctz(i)}
+\f inverse: $i = g \oplus \lfloor g / 2 \rfloor \oplus \lfloor g / 4 \rfloor \oplus \dots$
 
 \m{Bitset} \c{bitset<1000> b}, the size must be a compile time constant, all operations cost $N / 64$
 \f \c{b.set(i)}, \c{b.reset(i)}, \c{b.flip(i)}: make bit $i$ one, zero, flipped \ (no argument: all bits)

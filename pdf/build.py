@@ -3,8 +3,8 @@
 builds the notebook pdf from every .cpp / .sh / .md-less source in the repo
 usage: python3 pdf/build.py [--compact] [--out NAME]
     --compact : run each file through clang-format (pdf/compact.clang-format) first
-format (Chennai 2026 rules): A4, one side, margins 2.54 cm, Times 12 pt,
-page number top right, university + team name top left, at most 25 pages
+format (Amritapuri 2026 rules): A4, one side, margins 2.54 cm, Times 12 pt (code too),
+page number top right, university + team name top left (inside the margins), at most 25 pages
 """
 import subprocess, sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -44,9 +44,15 @@ def dedent_comments(src):
     return "\n".join(out) + "\n"
 
 def breakable(src):
-    # a run of 40+ characters with no space cannot wrap and prints over the next column:
-    # give it a space after each :: (still valid C++)
-    return "\n".join(" ".join(w.replace("::", ":: ") if len(w) >= 40 else w for w in line.split(" ")) for line in src.split("\n"))
+    # a run of 30+ characters with no space cannot wrap and prints over the next column:
+    # give it a space after each :: and ( (still valid C++), and after the last / of a url
+    def fix(w):
+        if len(w) < 30:
+            return w
+        if "://" in w:
+            return "/ ".join(w.rsplit("/", 1))
+        return w.replace("::", ":: ").replace("(", "( ")
+    return "\n".join(" ".join(map(fix, line.split(" "))) for line in src.split("\n"))
 
 def source(p):
     if compact and p.suffix == ".cpp":
@@ -54,12 +60,13 @@ def source(p):
                               capture_output=True, text=True, check=True).stdout))
     return p.read_text()
 
-fmt = LatexFormatter(style=NotebookStyle, verboptions=r"breaklines,breakindent=1em,breaksymbolleft={},fontsize=\fontsize{12pt}{12.6pt}\selectfont")
+fmt = LatexFormatter(style=NotebookStyle, verboptions=r"breaklines,breakindent=0.5em,breaksymbolleft={},fontsize=\fontsize{12pt}{12.6pt}\selectfont")
 
 tex = [r"""\documentclass[12pt,a4paper,twocolumn]{article}
-\usepackage[margin=2.54cm,headsep=0.5cm]{geometry}
+\usepackage[margin=2.54cm,bottom=2.7cm,headsep=0.3cm,includehead]{geometry}
 \usepackage{fontspec}
 \setmainfont{TeX Gyre TermesX}
+% code in Times too: about 52 characters per column (ColumnLimit in compact.clang-format)
 \setmonofont{TeX Gyre TermesX}
 \usepackage{fancyhdr,lastpage,xcolor}
 \usepackage{fvextra,amsmath}
@@ -86,7 +93,7 @@ for p in files:
     tex.append(r"\sect{" + title + "}\n" + highlight(src, lexer, fmt))
 misc = root / "misc" / "zmisc.tex"
 if misc.exists():   # typeset prose, always the last section
-    tex.append(r"\sect{zmisc}" + "\n" + r"{\raggedright\setlength{\parskip}{0pt}"
+    tex.append(r"\sect{zmisc}" + "\n" + r"{\raggedright\setlength{\parskip}{0pt}\fvset{breaklines,breakindent=1em,breaksymbolleft={}}"
                r"\newcommand{\f}{\par\hangindent=1.6em\hangafter=1\hspace*{0.6em}\textbullet\ }"
                r"\newcommand{\g}{\par\hangindent=2.9em\hangafter=1\hspace*{1.6em}--\ }"
                r"\newcommand{\m}[1]{\par\vspace{4pt}\hangindent=1.6em\hangafter=1\textbf{#1}\ \ }"

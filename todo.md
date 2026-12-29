@@ -10,10 +10,12 @@ The old library is on branch `whitepilled-again`. `notebook.pdf` at the root is 
 ## build
 - `python3 pdf/build.py --compact` writes `pdf/out/notebook_compact.pdf`
 - needs: xelatex, the TeX Gyre TermesX fonts (newtx) and TeX Gyre Termes Math, fvextra, unicode-math, python3 pygments, clang-format
-- only the compact build (clang-format at build time: 2-space indent, attached braces) fits; the plain build is about 28 pages
-- format rules (Chennai 2026): at most 25 single-sided A4 pages, margins >= 2.54 cm, Times New Roman 12, page number top right, university + team name top left
+- use the compact build (clang-format at build time: 2-space indent, attached braces), the plain build is longer
+- format rules (Amritapuri 2026): at most 25 single-sided A4 pages, margins >= 2.5 cm, at most 2 columns, Times New Roman 12, code may be monospace but must stay 12 pt, no screenshots or images
+- code font: Times too, `ColumnLimit` 52 in pdf/compact.clang-format. Inconsolata (36 characters per column) was 32 pages
+- currently 25 pages, header inside the margins (12-29)
 - sections print in alphabetical order of title; `zmisc` is always last; titles come from file names (overrides in `TITLES` in pdf/build.py)
-- the last page has a little room; any page added must be matched by a cut
+- the last page is nearly full; anything added must be matched by a cut
 
 ## misc section (`misc/zmisc.tex`)
 - typeset prose, not a code file: `\m{label}` starts an item, `\f` a fact on its own line, `\g` a sub fact, `\c{}` inline code
@@ -59,6 +61,8 @@ The old library is on branch `whitepilled-again`. `notebook.pdf` at the root is 
 - xor / and / or convolution
 - dsu, krt, offline deletion, block decomposition, cartesian tree, monoid stack / queue / deque, mod int classes (all cut for space, typed from memory)
 - O(1) lca (lca comes from `hld_chan`)
+- factorize (miller rabin + pollard rho), cut 12-29 for space
+- SA-IS, replaced 12-29 by prefix doubling (0.33 s at n = 1e6 in the worst case tried)
 
 ## elsewhere
 - `~/Sport/libra` (the user's own library) still has: the wrong property 3 in the suffix_tree comment, combinatorics writing one past its vectors, the centroid fix uncommitted, vscode snippets with the old code
