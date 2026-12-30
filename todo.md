@@ -63,6 +63,7 @@ The old library is on branch `whitepilled-again`. `notebook.pdf` at the root is 
 - O(1) lca (lca comes from `hld_chan`)
 - factorize (miller rabin + pollard rho), cut 12-29 for space
 - SA-IS, replaced 12-29 by prefix doubling (0.33 s at n = 1e6 in the worst case tried)
+- online subset sum with point updates (set f[x] = 1 between items), codeforces.com/blog/entry/160444: guard a = 0; for plain subset sum the current template is faster and shorter
 
 ## elsewhere
 - `~/Sport/libra` (the user's own library) still has: the wrong property 3 in the suffix_tree comment, combinatorics writing one past its vectors, the centroid fix uncommitted, vscode snippets with the old code
